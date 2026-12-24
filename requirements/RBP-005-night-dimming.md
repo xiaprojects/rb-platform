@@ -1,6 +1,6 @@
 # RBP-005: Dim the RB-01 display at night
 
-State: draft, parked · Repository: `roastbeef` · Issue: [roastbeef #249](https://github.com/xiaprojects/roastbeef/issues/249) · Owner: xiaprojects
+State: draft · Repository: `roastbeef` · Issue: [roastbeef #249](https://github.com/xiaprojects/roastbeef/issues/249) · Owner: xiaprojects
 
 **Parked on 2026-12-24 by the function owner. Do not start.** No code exists. The full technical
 record, and how to take it up again, is in the design document below.
