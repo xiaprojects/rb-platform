@@ -1,6 +1,6 @@
 # RBP-005: Dim the RB-01 display at night
 
-State: draft · Repository: `roastbeef` · Issue: [roastbeef #249](https://github.com/xiaprojects/roastbeef/issues/249) · Owner: xiaprojects
+State: ready · Repository: `roastbeef` · Issue: [roastbeef #249](https://github.com/xiaprojects/roastbeef/issues/249) · Owner: xiaprojects
 
 ## Problem
 RB-01 cannot be dimmed from its own pages. The instrument pages are dark, but the map and the
@@ -10,7 +10,7 @@ six-pack (rendered pixels, not measured on a panel). In a dark cockpit that is g
 ## Requirements
 - RBP-005-10: The pilot shall turn Night on and off with one Switchboard key, by touch and with the
   knob. The key shall show the state.
-- RBP-005-20: Night shall dim the whole page. At the default strength the map shall give at most
+- RBP-005-20: Night shall dim the whole page. At the default strength, 70 %, the map shall give at most
   10 % of the light of a white screen.
 - RBP-005-30: Every control shall work the same while dimmed.
 - RBP-005-40: The alert balloon and the alert sounds shall not be reduced.
@@ -18,7 +18,7 @@ six-pack (rendered pixels, not measured on a panel). In a dark cockpit that is g
   meaning.
 - RBP-005-60: Night shall belong to one display and shall not dim any other.
 - RBP-005-70: The display shall start in Day, and shall be in Day if the state cannot be read.
-- RBP-005-80: The strength shall be set per display and shall have a limit. A missing or invalid
+- RBP-005-80: The strength shall be set per display and shall be at most 80 %. A missing or invalid
   value shall give the default or the limit, never a black screen.
 
 ## Already there
@@ -44,9 +44,10 @@ that does nothing.
 A light day theme, a red-only mode, the panel backlight, a darker map or synthetic view, automatic
 switching at sunset, the round instruments.
 
-## Open questions
-For the function owner. The proposals are not decided.
+## Decided
+By the function owner, 2026-12-24:
 
-1. Strength: 70 % by default, 80 % at most?
-2. Alert balloon at full brightness, as in RBP-005-40, or slightly dimmed to spare night vision?
-3. A Switchboard key only, or also one in the bottom bar?
+1. Strength 70 % by default (about 7 % of the light left), 80 % at most (about 3 %). Both are to be
+   confirmed on a real panel at the bench check.
+2. The alert balloon stays at full brightness.
+3. The key is on the Switchboard only, for the first version.
