@@ -19,7 +19,9 @@ requirement, its impacts, and automated tests that name it.
 4. Look at open issues and pull requests, so that two people are not doing the same work.
 5. Answer the six [impacts](docs/development-process.md#1-requirement-and-impacts) in the issue. Use
    that repository's issue format if it has one.
-6. If a request can mean two things, say in the issue which one you chose and why.
+6. If others may work at the same time, or your change needs a second repository or adds a switch,
+   follow [docs/parallel-work.md](docs/parallel-work.md).
+7. If a request can mean two things, say in the issue which one you chose and why.
 
 ## Safety
 

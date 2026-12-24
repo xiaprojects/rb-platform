@@ -17,6 +17,7 @@ This repository holds no product code. The code stays in the repository of each 
 | [docs/contracts.md](docs/contracts.md) | Your change touches data that another repository reads |
 | [docs/packaging.md](docs/packaging.md) | You build, install or release a DEB or OTA package |
 | [docs/owners.md](docs/owners.md) | You need to know who approves your pull request |
+| [docs/parallel-work.md](docs/parallel-work.md) | Several people or agents work at once, two repositories must change, or you add a switch |
 | [docs/public-content.md](docs/public-content.md) | Before you publish anything here |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | From idea to merged pull request |
 

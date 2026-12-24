@@ -7,7 +7,7 @@ Updated 2026-12-25. The order is a proposal until the maintainer confirms it. St
 
 | ID | What | Repository | State | Pick it? |
 |---|---|---|---|---|
-| [RBP-001](requirements/RBP-001-modular-voice.md) | Voice: spoken alerts, voice recognition and audio recording, each on its own switch | rbvoice | planned | when confirmed |
+| [RBP-001](requirements/RBP-001-modular-voice.md) | Voice: spoken alerts, voice recognition and audio recording, each on its own switch | rbvoice, roastbeef | rbvoice built, roastbeef open | taken for rbvoice; RBP-001-30 in roastbeef is free |
 | [RBP-002](requirements/RBP-002-cockpit-audio-privacy.md) | Cockpit audio stays on the aircraft until the pilot selects the flight | rb-cloud-upload, roastbeef | planned | when confirmed |
 | [RBP-003](requirements/RBP-003-vor-ident-audio.md) | Listen to the VOR's Morse identifier | rb-vor, roastbeef | planned | when confirmed |
 | [RBP-004](requirements/RBP-004-emc-scan.md) | Find the interference your own avionics make, with an RTL-SDR | rb-emc-scanner | built | needs a bench test with a real receiver |
