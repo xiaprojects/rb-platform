@@ -1,0 +1,35 @@
+# Roadmap
+
+Updated 2026-12-24. The order is a proposal until the maintainer confirms it. States are defined in
+[AGENTS.md](AGENTS.md). "Ready" means an agent or a builder can pick it now.
+
+## Pick one
+
+| ID | What | Repository | State | Pick it? |
+|---|---|---|---|---|
+| [RBP-001](requirements/RBP-001-modular-voice.md) | Voice: spoken alerts, voice recognition and audio recording, each on its own switch | rbvoice | planned | when confirmed |
+| [RBP-002](requirements/RBP-002-cockpit-audio-privacy.md) | Cockpit audio stays on the aircraft until the pilot selects the flight | rb-cloud-upload, roastbeef | planned | when confirmed |
+| [RBP-003](requirements/RBP-003-vor-ident-audio.md) | Listen to the VOR's Morse identifier | rb-vor, roastbeef | planned | when confirmed |
+| [RBP-004](requirements/RBP-004-emc-scan.md) | Find the interference your own avionics make, with an RTL-SDR | new repository | planned | when confirmed |
+
+## Under way
+
+| What | Repository | State |
+|---|---|---|
+| Sensor quorum: compare sources, isolate the wrong one | roastbeef (#246) | voter built, being connected |
+| RB-11 remote sensor node | rb-remote-sensor | bench |
+| Engine sensor node on ESP32-S3 | rb-ems-esp32 (#1 to #10) | built in part |
+| Radar altimeter addon | rb-radar-altimeter | experimental |
+
+## Needs flights more than code
+
+Bank, overspeed, low-speed and selected-altitude callouts, glide help with the best field, flight
+path marker, speed and altitude trends, terrain flight phases, attitude and barometer fail-over.
+All are built and need flight reports. If you fly with RB-01, this is the most useful help you
+can give.
+
+## Next, not specified yet
+
+- Fuel computer: fuel flow, endurance, range ring. Needs a flow sensor.
+- Engine-out detection that opens the glide list by itself.
+- Terrain alerts: status and manual inhibit on the screen.
