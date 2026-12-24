@@ -8,7 +8,7 @@ separately and do not follow that choice.
 
 ## Requirements
 - RBP-002-10: A recording shall be uploaded only if it belongs to a flight whose audio the pilot
-  has selected in the settings.
+  has selected in the settings. This covers the microphone, the spoken replies and the radio.
 - RBP-002-20: A recording belongs to a flight if its UTC time is inside the flight log's time span.
 - RBP-002-30: A recording that belongs to no flight shall not be uploaded.
 - RBP-002-40: If the selection cannot be read, nothing shall be uploaded.

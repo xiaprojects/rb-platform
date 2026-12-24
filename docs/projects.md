@@ -13,6 +13,7 @@ Public repositories under `github.com/xiaprojects`.
 | `rb-remote-sensor` | **RB-11**: remote attitude, magnetometer and air-data node | C, ESP-IDF |
 | `rb-vor` | VOR, localizer and glide slope receiver on RTL-SDR | Python |
 | `rb-sdr-radio` | Airband receiver on RTL-SDR, receive only | Python |
+| `rb-emc-scanner` | Finds the interference the avionics make, with an RTL-SDR. Plan only, no code yet | Python |
 | `rb-radar-altimeter` | Radar altimeter addon, height callouts | Python |
 | `rb-addons-template` | Starting point for a new RB-01 addon | Go, Python |
 | `rb-taskmanager` | **RB-06**: switches between Android and the RB-01 screens | C++ |

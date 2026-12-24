@@ -15,10 +15,14 @@ a microphone and a speech-recognition model of up to a few GB of RAM before it s
 - RBP-001-40: Recording shall be off unless the pilot turned it on, on a new installation.
 - RBP-001-50: An existing installation shall behave as before after an update.
 - RBP-001-60: A fault in one function shall not stop the others.
+- RBP-001-70: Without a microphone, an alert shall be spoken at once, red before yellow, even if it
+  talks over a radio call.
+- RBP-001-80: The manual shall warn about this before it explains how to choose the functions.
 
 ## Already there
 `alerts.py` (`AlertSpeaker`), `startPiper()` and `speak()` in `rbvoice.py`, `recording.py`. Details
-in `rbvoice/docs/modular-voice.md`.
+in `rbvoice/docs/modular-voice.md`; draft text for the manual in
+`rbvoice/docs/choose-voice-functions.md`.
 
 ## Accepted when
 The test suite runs every combination of the three switches, one of them without `vosk`
