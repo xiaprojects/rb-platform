@@ -16,6 +16,7 @@ its **Source:** field passes its tests on to it.
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -105,6 +106,16 @@ def parse(path, errors):
     return {"id": name, "state": state, "repos": repos, "reqs": reqs}
 
 
+def repo_name(repo):
+    """The repository's name: a worktree or a clone may have any folder name."""
+    if (repo / ".git").exists():
+        r = subprocess.run(["git", "-C", str(repo), "remote", "get-url", "origin"],
+                           capture_output=True, text=True)
+        if r.returncode == 0 and r.stdout.strip():
+            return re.sub(r"\.git$", "", re.split(r"[/:]", r.stdout.strip().rstrip("/"))[-1])
+    return repo.name
+
+
 def test_files(repo):
     for p in repo.rglob("*"):
         parts = p.relative_to(repo).parts
@@ -163,7 +174,10 @@ def main():
         if not repo.is_dir():
             errors.append(f"no such folder: {repo}")
             continue
-        given.add(repo.name)
+        name = repo_name(repo)
+        given.add(name)
+        if not any(name in f["repos"] for f in files):
+            print(f"note: no requirement names the repository '{name}'")
         for rid, where in tags(repo, known, errors).items():
             covered.setdefault(rid, []).extend(where)
 

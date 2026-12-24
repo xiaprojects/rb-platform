@@ -65,6 +65,17 @@ class CheckRequirements(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("1 covered", out)
 
+    def test_worktree_with_another_folder_name(self):
+        subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
+        subprocess.run(["git", "-C", str(self.repo), "remote", "add", "origin",
+                        "https://example.org/someone/prod.git"], check=True)
+        self.repo = self.repo.rename(self.repo.with_name("prod-rbp900"))
+        self.fails(GOOD, "RBP-900-10 is 'built' but no test covers it")
+
+    def test_unknown_repository_is_said(self):
+        code, out = self.run_tool(GOOD.replace("`prod`", "`other`"))
+        self.assertIn("no requirement names the repository 'prod'", out)
+
     def test_built_without_test(self):
         self.fails(GOOD, "RBP-900-10 is 'built' but no test covers it")
 

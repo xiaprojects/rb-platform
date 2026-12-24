@@ -17,9 +17,14 @@ hit=$(files | xargs -0 grep -nIE '/home/[a-z]+/|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\
 hit=$(files | tr '\0' '\n' | grep -iE '\.(pdf|sqlite|wav|key|pem|p12|env)$')
 [ -n "$hit" ] && report "file type that does not belong here" "$hit"
 
-if [ -f .private-terms ]; then
-  hit=$(files | xargs -0 grep -nIFi -f <(grep -v '^ *$' .private-terms) 2>/dev/null)
+# Ignored by git, so a worktree has none: use the one of the main checkout
+terms=.private-terms
+[ -f "$terms" ] || terms="$(git rev-parse --path-format=absolute --git-common-dir)/../.private-terms"
+if [ -f "$terms" ]; then
+  hit=$(files | xargs -0 grep -nIFi -f <(grep -v '^ *$' "$terms") 2>/dev/null)
   [ -n "$hit" ] && report "private term" "$hit"
+else
+  echo "private terms NOT checked: no .private-terms file"
 fi
 [ $bad = 0 ] && echo "nothing found; still read your diff"
 exit $bad
