@@ -1,6 +1,6 @@
 # RBP-006: See interference live in a browser
 
-State: in progress · Repository: `rb-emc-scanner` · Owner: xiaprojects
+State: built · Repository: `rb-emc-scanner` · Owner: xiaprojects
 
 ## Problem
 RBP-004 answers after minutes of scans. A builder who switches a charger on, or moves along a cable,
