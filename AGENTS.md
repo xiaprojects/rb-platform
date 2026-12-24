@@ -14,6 +14,9 @@ The safety and publishing rules below always hold.
 3. If other repositories read or write the data you change, open
    [docs/contracts.md](docs/contracts.md) and check every consumer.
 4. Look at open issues and pull requests, so that two people are not doing the same work.
+5. Write in the issue what the change touches: the pilot, the shared data, the manuals, and the
+   certification documents if the repository has them. Use that repository's issue format.
+6. If a request can mean two things, say in the issue which one you chose and why.
 
 ## Safety
 
@@ -44,11 +47,16 @@ Never write "certified", "approved" or "flight-ready". Report a failed or skippe
 ## Code
 
 - Keep the change small and in the style of the file. No drive-by refactoring.
-- Keep line endings as they are. Several files are CRLF: the RB-01 JavaScript under
-  `roastbeef/web/RB-01/`, and everything under `rb-esp/main/`.
+- Keep line endings as they are. `roastbeef/web/RB-01/` and `rb-esp/main/` mix CRLF and LF files:
+  check each one with `git ls-files --eol <file>`.
 - Copy the licence header of the neighbouring files into new source files.
-- Wire formats and file formats only grow. Aircraft in the field run old versions.
+- A pull request puts the code under AGPL-3.0 and the RB-Avionics commercial licence
+  ([CONTRIBUTING.md](CONTRIBUTING.md#licence-of-your-contribution)). Tell the person you work for
+  before you open one, and do not paste third-party code without naming its licence.
+- Wire formats and file formats only grow. Aircraft in the field run old versions. The one
+  exception is [removing a field](docs/contracts.md#removing-a-field).
 - Add or update the test that would have caught the problem, and run the repository's own checks.
+  Run the new test on the old code too: it must fail there.
 - Offline first: a function used in flight works without internet.
 - New RB-01 functions that can live outside the daemon start from `rb-addons-template`.
 
@@ -59,7 +67,15 @@ personal data, no registrations or flight logs, no copyrighted standards, nothin
 
 ## Git
 
-- Work on a branch and open a pull request. Stage files by path, never `git add -A`: maintainers
-  often have work in progress in the same tree.
-- An agent never merges. The function owner approves ([docs/owners.md](docs/owners.md)).
-- One requirement or issue per pull request, with its number in the title.
+- Work on a branch and open a pull request. If the tree has changes that are not yours, or another
+  agent works there, use your own worktree, started from the published main branch:
+  `git fetch && git worktree add -b <branch> <folder> origin/<main>`. Starting from the local main
+  branch can publish someone's unpushed commits.
+- Stage files by path, never `git add -A`. Then read `git show --stat`: one ignored path makes
+  `git add` refuse the whole list, and the next check then tests the wrong commit. In `roastbeef`,
+  `docs/` and `web/plates/` are ignored although they hold tracked files: use `git add -f <file>`.
+- An agent never merges and never approves. The function owner does
+  ([docs/owners.md](docs/owners.md)). A trial approval, if the owner asks for one, is a comment
+  that says it is simulated. It counts for nothing.
+- One requirement or issue per pull request, with its number in the title. Write `Refs #n`, not
+  `Closes #n`, while a bench check, a flight or a release is still to come.

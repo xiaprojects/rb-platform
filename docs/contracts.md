@@ -13,6 +13,29 @@ page.
 | RB-01 → round instruments, tablets | NMEA/FLARM and GDL90 | `roastbeef/docs/integration/`, `rb-esp/main/RB/` | field order is shared by a Go writer and a C reader |
 | RB-02, RB-11 → RB-01 | `$RBATT`, `$RBAIR` over USB | `roastbeef/docs/integration/slave-nmea-display-format.md` | silence means invalid. Fields are only added at the end |
 | Engine rules | `rbvoice-aircraft-rules.json` | `rbvoice`, `roastbeef/main/ems.go` | a colour band changes both the voice and the alerts |
+| Settings and status → web pages, simulator | `/getSettings`, `/setSettings`, `/getStatus` | `roastbeef/main/gen_gdl90.go`, `roastbeef/docs/settings-reference.md` | `rbsimulator` carries its own copy of the old web UI and an emulated status. Every status field is also a flight log column |
 | Flight log → cloud | `flightlog-*.sqlite` | `roastbeef/main/datalog.go` | only add tables and columns |
 | Flight privacy | empty file `<log>.sqlite.noupload` | `roastbeef/main/cloudflights.go` | covers the flight log only, not audio: see RBP-002 |
 | Recordings | `vrin_`, `vrout_`, `radio_` WAV files, UTC in the name | `rb-cloud-upload/docs/audio-upload.md` | the server accepts these names only |
+
+## Finding every reader
+
+The table is not complete. Search the name of the field in all the repositories you have beside
+this one, in every text file and not only in the languages you expect:
+
+```bash
+grep -rnIw --exclude-dir={.git,node_modules,build} '<field>' ../rb-* ../rbsimulator ../rbvoice ../roastbeef
+```
+
+List in the issue what you found and what you could not check.
+
+## Removing a field
+
+Only when all of these hold:
+
+1. The field never carried information, or each of its readers has a replacement.
+2. The issue lists every reader found, and what an old reader does when the field is missing.
+3. New software accepts old files and old messages that still have it, and a test shows it.
+4. The function owner agrees in the issue or the pull request before the merge.
+
+Never give the old name a new meaning.

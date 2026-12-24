@@ -29,6 +29,12 @@ git clone https://github.com/xiaprojects/<product repo>
 
 Then, for example: "Read ../rb-platform/AGENTS.md, then implement RBP-001 in this repository."
 
+## Licence
+
+RB-Avionics is dual-licensed by XIAPROJECTS SRL: AGPL-3.0 ([LICENSE](LICENSE)) and a commercial
+licence, through [www.rbavionics.com](https://www.rbavionics.com). A pull request is accepted under
+both: see [CONTRIBUTING.md](CONTRIBUTING.md#licence-of-your-contribution).
+
 ## Safety
 
 RB-Avionics equipment is experimental and is not certified. Whoever builds and installs it is

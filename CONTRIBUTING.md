@@ -8,11 +8,28 @@
 3. **Pick it.** Comment on the issue that you are taking it, with your agent if you use one.
    If you stop, say so. An item without news for 30 days is free again.
 4. **Build it** in the product repository, following [AGENTS.md](AGENTS.md).
-5. **Open the pull request** in the product repository, linked to the requirement. State what you
-   tested and what you did not.
-6. **The function owner reviews and merges.** A change to a shared interface also needs the
+5. **Update the manuals** in `rb-manuals` if a pilot, a builder or a maintainer would notice the
+   change. Name the pull request in the revision note. The manual is published after the merge,
+   not before.
+6. **Open the pull request** in the product repository, linked to the requirement. State what you
+   tested and what you did not. Put first what the owner has to decide.
+7. **The function owner reviews and merges.** A change to a shared interface also needs the
    owner of the other side ([docs/owners.md](docs/owners.md)).
-7. **Update the state** in the requirement and the roadmap: built, bench or flown.
+8. **Update the state** in the requirement and the roadmap: built, bench or flown.
+
+## Licence of your contribution
+
+RB-Avionics is dual-licensed by XIAPROJECTS SRL: AGPL-3.0, and a commercial licence. **By opening a
+pull request you agree that your contribution is licensed under both**: AGPL-3.0-only, and the
+RB-Avionics commercial licence that XIAPROJECTS SRL grants to its customers. You keep your
+copyright. Where a repository states another open licence, as `rb-manuals` does, that one replaces
+AGPL-3.0.
+
+Submit only what you wrote or have the right to license this way. Name any third-party code and
+its licence in the pull request. If you do not agree with these terms, do not open a pull request:
+you can still use and change the code under the open licence.
+
+## Responsibility
 
 You are responsible for what your agent writes. Read it before you open the pull request.
 
