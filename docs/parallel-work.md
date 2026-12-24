@@ -41,10 +41,10 @@ Every product gets these, so they work the same way everywhere:
 
 - The switch is in a file or setting that an update **never overwrites**, not in a script that is
   installed again.
-- **Missing means as before**, so an aircraft does not change behaviour with an update. The new
-  default is written only by a first installation.
-- A value that cannot be read is reported, and takes the default of a new installation. It never
-  starts something that records, transmits or controls.
+- **Missing means as before**, so an aircraft does not change behaviour with an update. If a new
+  installation shall start differently, only its installer writes that.
+- A value that cannot be read is reported and takes the default, but never starts something that
+  records, transmits or controls.
 - Off means off: not started, not loaded, its hardware free.
 - The program publishes **what works**, not what is configured. On, but failed at the start, is
   published as not working.
