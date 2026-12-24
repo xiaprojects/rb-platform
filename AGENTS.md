@@ -79,3 +79,6 @@ personal data, no registrations or flight logs, no copyrighted standards, nothin
   that says it is simulated. It counts for nothing.
 - One requirement or issue per pull request, with its number in the title. Write `Refs #n`, not
   `Closes #n`, while a bench check, a flight or a release is still to come.
+- GitHub closes an issue when a commit on the main branch, or a merged pull request, has a closing
+  word (close, fix, resolve and their forms) right before its number, even inside a quote or a
+  negation. Read your commit messages for this before you push.
