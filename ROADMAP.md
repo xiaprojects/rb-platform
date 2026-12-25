@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-12-24. The order is a proposal until the maintainer confirms it. States are defined in
+Updated 2026-12-25. The order is a proposal until the maintainer confirms it. States are defined in
 [AGENTS.md](AGENTS.md). "Ready" means an agent or a builder can pick it now.
 
 ## Pick one
@@ -10,8 +10,10 @@ Updated 2026-12-24. The order is a proposal until the maintainer confirms it. St
 | [RBP-001](requirements/RBP-001-modular-voice.md) | Voice: spoken alerts, voice recognition and audio recording, each on its own switch | rbvoice | planned | when confirmed |
 | [RBP-002](requirements/RBP-002-cockpit-audio-privacy.md) | Cockpit audio stays on the aircraft until the pilot selects the flight | rb-cloud-upload, roastbeef | planned | when confirmed |
 | [RBP-003](requirements/RBP-003-vor-ident-audio.md) | Listen to the VOR's Morse identifier | rb-vor, roastbeef | planned | when confirmed |
-| [RBP-004](requirements/RBP-004-emc-scan.md) | Find the interference your own avionics make, with an RTL-SDR | rb-emc-scanner | built | in review (rb-emc-scanner #2), then needs a bench test |
+| [RBP-004](requirements/RBP-004-emc-scan.md) | Find the interference your own avionics make, with an RTL-SDR | rb-emc-scanner | built | needs a bench test with a real receiver |
 | [RBP-005](requirements/RBP-005-night-dimming.md) | Dim the RB-01 display at night with one key, alerts at full brightness | roastbeef | planned | parked, not now |
+| [RBP-006](requirements/RBP-006-emc-live.md) | See interference live in a browser, over the local network | rb-emc-scanner | built | needs a bench test with a real receiver |
+| [RBP-007](requirements/RBP-007-emc-listen.md) | Listen to AM and FM with the EMC scanner | rb-emc-scanner | planned | after RBP-006 has run on the bench |
 
 ## Under way
 
