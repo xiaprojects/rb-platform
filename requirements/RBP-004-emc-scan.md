@@ -1,6 +1,6 @@
 # RBP-004: Find interference from your own avionics
 
-State: draft · Repository: `rb-emc-scanner` · Owner: xiaprojects
+State: built · Repository: `rb-emc-scanner` · Owner: xiaprojects
 
 ## Problem
 A switching supply, a display cable or a computer can cover the GPS, the radio, the VOR or the
