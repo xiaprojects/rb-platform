@@ -1,5 +1,7 @@
 # From idea to merged pull request
 
+New here? The [tutorial](docs/tutorial/README.md) goes through these steps with commands to copy.
+
 The full process, with the rules on requirements, impacts and automated tests, is in
 [docs/development-process.md](docs/development-process.md). In short:
 
@@ -21,7 +23,8 @@ The full process, with the rules on requirements, impacts and automated tests, i
    tested and what you did not. Put first what the owner has to decide. It holds no file that
    `.gitignore` matches: never use `git add -f` ([AGENTS.md](AGENTS.md#git)).
 7. **The function owner reviews and merges.** A change to a shared interface also needs the
-   owner of the other side ([docs/owners.md](docs/owners.md)).
+   owner of the other side ([docs/owners.md](docs/owners.md)). With a safety impact the owner approves
+   by hand: [who approves what](docs/development-process.md#who-approves-what).
 8. **Update the state** in the requirement and the roadmap: built, bench or flown.
 
 ## Licence of your contribution

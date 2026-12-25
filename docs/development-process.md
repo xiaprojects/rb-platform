@@ -22,6 +22,25 @@ details (branch names, commands, gates). The three rules below hold everywhere.
 3. **No requirement is done without a test that runs by itself.** If only a person, a bench or a
    flight can verify it, the requirement says so and says why.
 
+## Who approves what
+
+The work stops at three points. Silence, a green check or an older approval is not a yes.
+
+| Point | The owner looks at | No safety impact | Safety impact |
+|---|---|---|---|
+| 1. Before the code | requirement, impacts, plan | the owner says yes, in the issue or to the agent, which notes it in the issue | the same, and the yes is in the issue |
+| 2. The pull request | requirement, impacts, trace, tests, code | the owner reviews | **the owner approves it by hand**, in a comment that names the commit |
+| 3. The merge | point 2 is done, checks are green | the owner merges | the owner merges |
+
+- **A change has a safety impact** when the Safety line of its impacts is not "none". That includes a
+  change that makes something safer. If in doubt, it has one.
+- **An approval by hand** is written by the function owner, on the pull request, after reading it:
+  `Approved for safety: <commit>`. An agent never writes it, and no tool creates it.
+- **It counts for that commit.** A later commit that changes more than text needs a new one.
+- The comment is needed because GitHub does not let an account approve its own pull request, and agents
+  still use the owner's login ([owners.md](owners.md#what-makes-it-enforced)). Once they have their own
+  account, the GitHub approval replaces it.
+
 ## 1. Requirement and impacts
 
 Open an issue before the first commit, also when the code already exists. The
@@ -38,7 +57,9 @@ everything below.
 
 A requirement is never changed to match a bug.
 
-**Impacts.** Answer each line. Search for the answer; do not guess it.
+**Impacts.** Answer each line, in every repository. An issue format of the repository, like "Certification
+impact" in `roastbeef`, does not replace them: add the lines that it does not have. Search for the
+answer; do not guess it.
 
 | Impact | Question |
 |---|---|
@@ -49,7 +70,8 @@ A requirement is never changed to match a bug.
 | Manuals | Which manuals and chapters change in `rb-manuals`? |
 | Certification records | Which requirements, hazard rows or plans change? "None in this repository" if it has none |
 
-A change with a safety impact starts only after the function owner has agreed to it in the issue.
+A change with a safety impact starts only after the function owner has agreed to it in the issue, and
+its pull request is [approved by hand](#who-approves-what).
 Development assurance levels come from the hazard assessment of the product. Do not invent one.
 
 ## 2. Architecture
@@ -59,9 +81,13 @@ lines in the issue. Otherwise a design note in `docs/` of the product repository
 
 ## 3. Implementation
 
-On a branch or worktree of its own ([AGENTS.md](../AGENTS.md#git)). One commit for each step
-(requirements and design, implementation, tests), each naming the issue: `<Feature>: tests #N`. The
-repository's checks pass at every commit. If a check needs the tests to pass, join those two.
+In a worktree of its own ([parallel work](parallel-work.md#one-folder-for-each-issue)). One commit for
+each step (requirements and design, implementation, tests), each naming the issue:
+`<Feature>: tests #N`. The repository's checks pass at every commit.
+
+**One combined commit is allowed** when the steps cannot pass the checks apart. For example, the trace
+check of `roastbeef` refuses a new requirement that has no test yet. Name the steps in the message,
+`<Feature>: requirements, implementation and tests #N`, and give the reason in the pull request.
 
 Files that `.gitignore` matches stay out of commits and pull requests, also when git already tracks
 them, and `git add -f` is not used. The check to run before a push is in [AGENTS.md](../AGENTS.md#git).
@@ -97,7 +123,8 @@ a clone under another folder name is recognised by its `origin`.
 ## 5. Review and merge
 
 One pull request for each issue, with `Refs #N`. The function owner reviews
-([owners.md](owners.md)): requirement, impacts, trace, tests, then code. Merge with a merge commit
+([owners.md](owners.md)): requirement, impacts, trace, tests, then code. With a safety impact the owner
+also [approves it by hand](#who-approves-what). Merge with a merge commit
 or a rebase, not a squash: a squash erases the separate steps.
 
 Today most functions have one owner, who also writes much of the code. That review is not
@@ -148,4 +175,5 @@ six repositories checked: `roastbeef`, `rb-esp`, `rbvoice`, `rb-vor`, `rb-ems-go
 3. A workflow that runs the tests on every pull request, and builds the DEB and OTA packages on every
    push to any branch ([packaging.md](packaging.md)).
 4. Labels: `requirement`, `problem-report`, `safety`. GitHub drops a form's label if it does not
-   exist.
+   exist. Until a repository has them, use `enhancement` or `bug` and write the missing word in the
+   first line of the issue.

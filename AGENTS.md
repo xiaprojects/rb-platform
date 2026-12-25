@@ -17,11 +17,13 @@ requirement, its impacts, and automated tests that name it.
 3. If other repositories read or write the data you change, open
    [docs/contracts.md](docs/contracts.md) and check every consumer.
 4. Look at open issues and pull requests, so that two people are not doing the same work.
-5. Answer the six [impacts](docs/development-process.md#1-requirement-and-impacts) in the issue. Use
-   that repository's issue format if it has one.
+5. Answer the six [impacts](docs/development-process.md#1-requirement-and-impacts) in the issue, in
+   every repository. If the repository has its own issue format, add them to it.
 6. If others may work at the same time, or your change needs a second repository or adds a switch,
    follow [docs/parallel-work.md](docs/parallel-work.md).
 7. If a request can mean two things, say in the issue which one you chose and why.
+8. Then stop. The function owner says when the code may start, and later approves the pull request:
+   [who approves what](docs/development-process.md#who-approves-what).
 
 ## Safety
 
@@ -76,10 +78,12 @@ personal data, no registrations or flight logs, no copyrighted standards, nothin
 
 ## Git
 
-- Work on a branch and open a pull request. If the tree has changes that are not yours, or another
-  agent works there, use your own worktree, started from the published main branch:
-  `git fetch && git worktree add -b <branch> <folder> origin/<main>`. Starting from the local main
+- Work on a branch and open a pull request. Always use your own worktree, in the folder of the issue
+  and started from the published main branch: `tools/start_work.sh <issue>` makes it
+  ([parallel work](docs/parallel-work.md#one-folder-for-each-issue)). Starting from the local main
   branch can publish someone's unpushed commits.
+- Never run `git stash` in a worktree: all worktrees of a repository share one stash. Commit on your
+  branch instead.
 - Stage files by path, never `git add -A`, then read `git show --stat`.
 - **Never commit a file that `.gitignore` matches, and never use `git add -f` (`--force`).** The
   owner keeps those files local on purpose. This also holds for an ignored file that git already
@@ -92,6 +96,9 @@ personal data, no registrations or flight logs, no copyrighted standards, nothin
 - An agent never merges and never approves. The function owner does
   ([docs/owners.md](docs/owners.md)). A trial approval, if the owner asks for one, is a comment
   that says it is simulated. It counts for nothing.
+- A pull request with a safety impact needs the owner's approval, written by hand on the pull request.
+  Say "Safety impact: yes" at its top. Never write that approval for the owner, also when you use the
+  owner's login, and never turn on automatic merging.
 - One requirement or issue per pull request, with its number in the title. Write `Refs #n`, not
   `Closes #n`, while a bench check, a flight or a release is still to come.
 - GitHub closes an issue when a commit on the main branch, or a merged pull request, has a closing

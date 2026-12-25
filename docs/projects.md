@@ -1,6 +1,8 @@
 # Which repository owns what
 
-Public repositories under `github.com/xiaprojects`.
+Public repositories under `github.com/xiaprojects`. How to build and test each one is in the
+[tutorial](tutorial/README.md#the-projects). `tools/start_work.sh` clones what the first column names: a new row also
+needs a `DEVELOPMENT.md` in that repository and a line in the tutorial.
 
 | Repository | Owns | Language |
 |---|---|---|

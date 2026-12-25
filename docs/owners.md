@@ -1,7 +1,8 @@
 # Function owners
 
 A function owner decides what a function does and approves pull requests for it. An AI agent is
-never an owner and never approves or merges.
+never an owner and never approves or merges. A pull request with a safety impact is approved by hand:
+[who approves what](development-process.md#who-approves-what).
 
 | Function | Owner |
 |---|---|

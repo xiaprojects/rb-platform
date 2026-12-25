@@ -9,6 +9,7 @@ This repository holds no product code. The code stays in the repository of each 
 
 | Read | When |
 |---|---|
+| [docs/tutorial/](docs/tutorial/README.md) | Your first change: set up, pick a requirement, start the agent, test, open the pull request |
 | [AGENTS.md](AGENTS.md) | First, for an AI agent in any RB repository. Useful for people too |
 | [ROADMAP.md](ROADMAP.md) | You want to know what is open and what you can pick |
 | [docs/development-process.md](docs/development-process.md) | Before any development: requirement, impacts, automated tests, release |
@@ -21,16 +22,19 @@ This repository holds no product code. The code stays in the repository of each 
 | [docs/public-content.md](docs/public-content.md) | Before you publish anything here |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | From idea to merged pull request |
 
+**This process is a draft.** The owner and the agents are defining it together, and trying it on real issues.
+The first one through all the steps is [roastbeef #259](https://github.com/xiaprojects/roastbeef/issues/259).
+
 ## Use it with an AI agent
 
-Clone this repository beside the one you work on, and point the agent at both:
-
 ```bash
-git clone https://github.com/xiaprojects/rb-platform
-git clone https://github.com/xiaprojects/<product repo>
+git clone https://github.com/xiaprojects/rb-platform ~/rb-avionics/rb-platform
+cd ~/rb-avionics/rb-platform
+tools/start_work.sh https://github.com/xiaprojects/<product repo>/issues/<number>
 ```
 
-Then, for example: "Read ../rb-platform/AGENTS.md, then implement RBP-001 in this repository."
+The script clones all the repositories side by side, makes a worktree for the issue and starts Claude Code there with the
+rules. The [tutorial](docs/tutorial/README.md) explains each step. For another agent, add `--print` and paste the prompt.
 
 ## Licence
 

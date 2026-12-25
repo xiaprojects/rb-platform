@@ -1,5 +1,8 @@
 **Requirement or issue** (`RBP-nnn`, `Refs #n`):
 
+**Safety impact:** none / yes. If yes, the function owner approves by hand, in a comment that names the commit
+([who approves what](https://github.com/xiaprojects/rb-platform/blob/main/docs/development-process.md#who-approves-what))
+
 **What changes for the pilot or the builder:**
 
 **Impact** (safety, shared data, privacy, manuals, certification records; or "as in the issue"):
