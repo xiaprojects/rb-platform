@@ -1,0 +1,59 @@
+name: Need or requirement
+description: Something RB-Avionics should do. Every development starts here.
+labels: ["requirement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Builders: the first three answers are enough to start. The function owner, or whoever picks
+        it up, completes the rest before any code is written
+        ([process](https://github.com/xiaprojects/rb-platform/blob/main/docs/development-process.md)).
+        Please leave out registrations, names, keys and flight logs.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens today
+      description: In the cockpit or on the bench. The problem, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: input
+    id: products
+    attributes:
+      label: Products or repositories
+      placeholder: RB-01, RB-02, rbvoice…
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements
+      description: Numbered, one "shall" each, testable, with limits and units. Include missing or invalid input.
+      placeholder: "10: The system shall …"
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Answer every line. "None" is an answer.
+      value: |
+        - Safety (what if it is wrong, late or missing; hazard assessment changed?):
+        - Pilot:
+        - Shared data (contracts and readers found):
+        - Privacy and security:
+        - Manuals:
+        - Certification records:
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: The automated test for each requirement. If one cannot be automated, how it is checked and why.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you test it?
+      options: ["No", "On the bench", "In flight", "Both"]

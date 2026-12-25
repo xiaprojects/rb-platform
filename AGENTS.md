@@ -6,6 +6,9 @@ The safety and publishing rules below always hold.
 
 ## Before writing code
 
+Follow [docs/development-process.md](docs/development-process.md): no development without a
+requirement, its impacts, and automated tests that name it.
+
 1. Find the requirement (`requirements/RBP-nnn`) or the GitHub issue. If there is none, write one
    first with [requirements/TEMPLATE.md](requirements/TEMPLATE.md).
 2. Find the repository that owns the function in [docs/projects.md](docs/projects.md). Extend
@@ -14,8 +17,8 @@ The safety and publishing rules below always hold.
 3. If other repositories read or write the data you change, open
    [docs/contracts.md](docs/contracts.md) and check every consumer.
 4. Look at open issues and pull requests, so that two people are not doing the same work.
-5. Write in the issue what the change touches: the pilot, the shared data, the manuals, and the
-   certification documents if the repository has them. Use that repository's issue format.
+5. Answer the six [impacts](docs/development-process.md#1-requirement-and-impacts) in the issue. Use
+   that repository's issue format if it has one.
 6. If a request can mean two things, say in the issue which one you chose and why.
 
 ## Safety
@@ -55,9 +58,13 @@ Never write "certified", "approved" or "flight-ready". Report a failed or skippe
   before you open one, and do not paste third-party code without naming its licence.
 - Wire formats and file formats only grow. Aircraft in the field run old versions. The one
   exception is [removing a field](docs/contracts.md#removing-a-field).
+- Tag each test with the requirement it verifies: `Covers: RBP-nnn-nn`.
 - Add or update the test that would have caught the problem, and run the repository's own checks.
   Run the new test on the old code too: it must fail there.
 - Offline first: a function used in flight works without internet.
+- Software that runs on the RB-01 Raspberry Pi builds its DEB and its OTA package, with the version
+  file, on every push to any branch: [docs/packaging.md](docs/packaging.md). A new file to install
+  goes into both.
 - New RB-01 functions that can live outside the daemon start from `rb-addons-template`.
 
 ## Publishing

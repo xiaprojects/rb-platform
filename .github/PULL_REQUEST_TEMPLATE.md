@@ -1,11 +1,18 @@
-Requirement or issue:
+**Requirement or issue** (`RBP-nnn`, `Refs #n`):
 
-What changes for the pilot or the builder:
+**What changes for the pilot or the builder:**
 
-Tested (built / bench / flown), and what was not tested:
+**Impact** (safety, shared data, privacy, manuals, certification records; or "as in the issue"):
 
-- [ ] I read [AGENTS.md](../AGENTS.md) and the whole diff myself
-- [ ] I agree that this contribution is licensed under both the open licence of this repository and the
-      RB-Avionics commercial licence ([CONTRIBUTING.md](https://github.com/xiaprojects/rb-platform/blob/main/CONTRIBUTING.md#licence-of-your-contribution))
-- [ ] Shared interfaces checked in docs/contracts.md
-- [ ] `tools/check_public.sh` passes; nothing private or copied from a standard
+**What the function owner has to decide:**
+
+**Tested** (built / bench / flown), and what was not tested:
+
+- [ ] Each requirement has an automated test with a `Covers:` tag, or its other method is written down
+- [ ] I read the [rules](https://github.com/xiaprojects/rb-platform/blob/main/AGENTS.md) and the whole diff myself, including what an AI agent wrote
+- [ ] I agree that this contribution is licensed under both the open licence of this repository and
+      the RB-Avionics commercial licence of XIAPROJECTS SRL, and I have the right to license it this
+      way ([terms](https://github.com/xiaprojects/rb-platform/blob/main/CONTRIBUTING.md#licence-of-your-contribution))
+- [ ] Third-party code and its licence are named above, or there is none
+- [ ] I checked every reader of the shared data I changed ([contracts](https://github.com/xiaprojects/rb-platform/blob/main/docs/contracts.md)), or I changed none
+- [ ] No keys, personal data, aircraft registrations, flight logs or copied standards

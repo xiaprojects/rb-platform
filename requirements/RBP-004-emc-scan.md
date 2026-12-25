@@ -17,6 +17,26 @@ RTL-SDR.
 - RBP-004-50: It shall refuse a comparison made with different gain, receiver or antenna.
 - RBP-004-60: It shall only receive, work offline, and free the receiver when it ends.
 
+## Impact
+| Impact | Answer |
+|---|---|
+| Safety | For use on the ground. An empty report can be read as "no interference": the report must state what was not scanned and that it proves no compliance |
+| Pilot | None in flight; a report for the builder |
+| Shared data | None. It takes the receiver from `rb-vor` or `rb-sdr-radio` while it runs |
+| Privacy and security | Receives only. Scans stay on the device |
+| Manuals | A new page for builders, after the first aircraft trial |
+| Certification records | None: it is not compliance evidence |
+
+## Verification
+| Requirement | Method | How, or why not automated |
+|---|---|---|
+| RBP-004-10 | test | fake receiver with a limited range |
+| RBP-004-20 | test | synthetic scans with known additions |
+| RBP-004-30 | test | known findings in known bands |
+| RBP-004-40 | test | words of the report |
+| RBP-004-50 | test | mismatched scan files |
+| RBP-004-60 | test | no network, receiver freed after an error |
+
 ## Already there
 The plan, in `rb-emc-scanner/docs/plan.md`. RTL-SDR handling in `rb-sdr-radio` and `rb-vor`. General scanners exist (RTLSDR-Scanner, EMI_mapper);
 none found does the off/on comparison per device for aircraft bands.

@@ -1,6 +1,6 @@
 # RBP-001: Voice functions on separate switches
 
-State: draft · Repository: `rbvoice` · Owner: xiaprojects
+State: draft · Repositories: `rbvoice`, `roastbeef` · Owner: xiaprojects
 
 ## Problem
 Many builders want RB-01 to speak its alerts but do not want voice commands. Today `rbvoice` needs
@@ -18,6 +18,28 @@ a microphone and a speech-recognition model of up to a few GB of RAM before it s
 - RBP-001-70: Without a microphone, an alert shall be spoken at once, red before yellow, even if it
   talks over a radio call.
 - RBP-001-80: The manual shall warn about this before it explains how to choose the functions.
+
+## Impact
+| Impact | Answer |
+|---|---|
+| Safety | Without a microphone an alert can cover a radio call: accepted by the owner, with a warning in the manual. With spoken alerts off, or if speech fails, the display plays its own alert sounds; if `rbvoice` crashes, the pilot has only the display. To check against the RB-01 hazard assessment: the alert rows |
+| Pilot | Chooses three functions; push-to-talk is not offered when recognition is off |
+| Shared data | One new bridge key for the recognition state, name to agree with `roastbeef`. Reads `/alerts` as today |
+| Privacy and security | Recording off on a new installation. Nothing new leaves the aircraft |
+| Manuals | RB-08 A, B and C: choosing the functions, the warning, the recorder chapter |
+| Certification records | `roastbeef`: alert requirements that assume a spoken alert, if any. None in `rbvoice` |
+
+## Verification
+| Requirement | Method | How, or why not automated |
+|---|---|---|
+| RBP-001-10 | test | every combination of the three switches |
+| RBP-001-20 | test | start with `vosk` absent and no microphone |
+| RBP-001-30 | test | display test in `roastbeef`: push-to-talk is red and does nothing |
+| RBP-001-40 | test | new configuration, no file written |
+| RBP-001-50 | test | old start script without the new switches |
+| RBP-001-60 | test | fail each function in turn |
+| RBP-001-70 | test | order and delay with a fake speaker |
+| RBP-001-80 | review | the text of the manual |
 
 ## Already there
 `alerts.py` (`AlertSpeaker`), `startPiper()` and `speak()` in `rbvoice.py`, `recording.py`. Details

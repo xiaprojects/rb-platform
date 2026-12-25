@@ -11,9 +11,11 @@ This repository holds no product code. The code stays in the repository of each 
 |---|---|
 | [AGENTS.md](AGENTS.md) | First, for an AI agent in any RB repository. Useful for people too |
 | [ROADMAP.md](ROADMAP.md) | You want to know what is open and what you can pick |
+| [docs/development-process.md](docs/development-process.md) | Before any development: requirement, impacts, automated tests, release |
 | [requirements/](requirements/) | You picked something: what it must do, and how it is accepted |
 | [docs/projects.md](docs/projects.md) | You need to find the repository that owns a function |
 | [docs/contracts.md](docs/contracts.md) | Your change touches data that another repository reads |
+| [docs/packaging.md](docs/packaging.md) | You build, install or release a DEB or OTA package |
 | [docs/owners.md](docs/owners.md) | You need to know who approves your pull request |
 | [docs/public-content.md](docs/public-content.md) | Before you publish anything here |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | From idea to merged pull request |
