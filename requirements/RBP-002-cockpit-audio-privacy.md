@@ -1,6 +1,6 @@
 # RBP-002: Cockpit audio leaves the aircraft only when the pilot selects the flight
 
-State: draft · Repositories: `rb-cloud-upload`, `roastbeef` · Owner: xiaprojects
+State: draft · Repositories: `rb-cloud-upload`, `roastbeef` · Issue: #6 · Owner: xiaprojects
 
 **Builder:** read this page, then give your agent [the prompt](#the-prompt). It leads to two pull requests, one
 for each repository. You need no aircraft and no RB-01.
@@ -194,7 +194,7 @@ An unreadable folder cannot be tested as root with `chmod`: do not run the tests
 
 | Step | Who | Result |
 |---|---|---|
-| 1 | owner | [decisions](#open-questions) taken, contract published, issue open, State `ready` |
+| 1 | owner | [decisions](#open-questions) taken, contract published, State `ready` |
 | 2 | builder | the prompt below; the agent shows its plan; the builder reads and approves it |
 | 3 | builder | pull request 1, uploader |
 | 4 | builder | pull request 2, RB-01. Can go at the same time as 3 |
@@ -216,9 +216,9 @@ First, only read:
 1. Clone github.com/xiaprojects/rb-platform, rb-cloud-upload, roastbeef, rbvoice and rb-sdr-radio side by side in this folder. If plan mode stops you, ask me to allow it.
 2. Read rb-platform/requirements/RBP-002-cockpit-audio-privacy.md completely. It is the requirement and the development plan.
 3. Read rb-platform/AGENTS.md, docs/development-process.md, docs/parallel-work.md and docs/public-content.md. These rules hold for the whole session. Then read the AGENTS.md or CLAUDE.md of rb-cloud-upload and roastbeef, their DEVELOPMENT.md if there is one, and roastbeef/docs/certification/development-process.md.
-4. Find the open issue in xiaprojects/rb-platform that names RBP-002, and read it with its comments. Look at the open pull requests of both repositories, so that nobody does the same work twice.
+4. Read the issue https://github.com/xiaprojects/rb-platform/issues/6 with its comments. Look at the open pull requests of both repositories, so that nobody does the same work twice.
 
-Stop and tell me if the State in the RBP-002 file is still "draft", if there is no such issue, or if somebody is already working on it. The function owner has to act first.
+Stop and tell me if the State in the RBP-002 file is still "draft", if that file has no section "The prompt" (then the plan is not published yet), if the issue is closed, or if somebody is already working on it. The function owner has to act first.
 
 Then compare the plan with the code as it is today. The code may have changed since the plan was written. Show me:
 - each requirement with the files you will change and the tests that verify it, by the numbers in "Tests that must exist";
@@ -227,12 +227,12 @@ Then compare the plan with the code as it is today. The code may have changed si
 Change nothing until I approve.
 
 After I approve:
-- Work in a worktree for each repository, in rb-work/rb-platform-<issue>/<repository>, on branch feature/rb-platform-<issue>, started from the published main branch (roastbeef: master). Change nothing in the main checkouts.
+- Work in a worktree for each repository, in rb-work/rb-platform-6/<repository>, on branch feature/rb-platform-6, started from the published main branch (roastbeef: master). Change nothing in the main checkouts.
 - Do rb-cloud-upload first, then roastbeef. Run the checks of the repository before your first change and keep the result.
 - Write each test first and show that it fails on the old code. Tag it with the requirement, in the form the plan gives for that repository.
 - If you are in doubt whether a recording may be sent, it is not sent.
 - Use only invented data in tests: no real recordings, flight logs, registrations or tokens. Never contact the real cloud server.
-- Make small commits that name the issue as "Refs xiaprojects/rb-platform#<issue>". Never write "closes" or "fixes" before an issue number. Stage files by path; never use git add -A or git add -f. Keep the line endings of each file.
+- Make small commits that name the issue as "Refs xiaprojects/rb-platform#6". Never write "closes" or "fixes" before an issue number. Stage files by path; never use git add -A or git add -f. Keep the line endings of each file.
 - Do not touch cloud.version, scripts/trace.py, sensor code or anything the requirement does not ask for.
 - Run all checks again: the end-to-end test in rb-cloud-upload; "GOWORK=off make check" and "cd test/display && ./run.py settings" in roastbeef; and in rb-platform "python3 tools/check_requirements.py --repo <uploader worktree> --repo <roastbeef worktree>". Give me the numbers before and after. Report failed and skipped tests as such.
 
