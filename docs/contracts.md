@@ -14,6 +14,7 @@ page.
 | RB-02, RB-11 → RB-01 | `$RBATT`, `$RBAIR` over USB | `roastbeef/docs/integration/slave-nmea-display-format.md` | silence means invalid. Fields are only added at the end |
 | Engine rules | `rbvoice-aircraft-rules.json` | `rbvoice`, `roastbeef/main/ems.go` | a colour band changes both the voice and the alerts |
 | Settings and status → web pages, simulator | `/getSettings`, `/setSettings`, `/getStatus` | `roastbeef/main/gen_gdl90.go`, `roastbeef/docs/settings-reference.md` | `rbsimulator` carries its own copy of the old web UI and an emulated status. Every status field is also a flight log column |
+| OTA package → RB-01 | `<component>-<number>-<YYYYMMDD>.tgz`, and `/opt/stratux/<component>.version` | `roastbeef/main/ota.go`, [packaging.md](packaging.md) | the version is one whole number; the component name never changes |
 | Flight log → cloud | `flightlog-*.sqlite` | `roastbeef/main/datalog.go` | only add tables and columns |
 | Flight privacy | empty file `<log>.sqlite.noupload` | `roastbeef/main/cloudflights.go` | covers the flight log only, not audio: see RBP-002 |
 | Recordings | `vrin_`, `vrout_`, `radio_` WAV files, UTC in the name | `rb-cloud-upload/docs/audio-upload.md` | the server accepts these names only |
