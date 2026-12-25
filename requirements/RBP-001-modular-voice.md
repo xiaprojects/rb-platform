@@ -59,17 +59,20 @@ installed. On a Pi without a microphone, a test alert is spoken.
 ## Open questions
 For the function owner:
 
-1. **Safety.** Shall RB-01 play its own alert sound when `voice_tts` is not 1? Today, with spoken
-   alerts off in `rbvoice` and `Alerts_Tts` on in RB-01, which is its default, an alert makes no sound at all
-   unless "Alert Sounds with Voice" is on. Proposed: yes, as a new requirement for `roastbeef` that
-   changes RB-HLR-ALR-350. Until then only a warning in the manual covers it.
-   Recorded in `roastbeef/docs/tech-debt/voice-off-alert-sound.md`.
+1. **Safety.** If `rbvoice` crashes, `voice_tts` stays 1 and RB-01 keeps its alerts silent until
+   `rbvoice` is back. A heartbeat would close this; not built, by the owner's choice of 2026-12-24.
+   Details in `roastbeef/docs/tech-debt/voice-off-alert-sound.md`.
 
 ## Decisions
 2026-12-24, function owner: everything is on by default, because all users have the three functions
 already. This withdraws RBP-001-40 (recording off on a new installation); the number is not reused.
 
-## State on 2026-12-24
-`rbvoice`: -10, -20, -35, -45, -46, -50, -60, -70 built, on a branch. `roastbeef`: -30 not started, recorded in
-`docs/tech-debt/voice-ptt-availability.md`.
-`rb-manuals`: -80 has a draft in `rbvoice/docs/choose-voice-functions.md`. Nothing on the bench.
+RB-01 plays its own alert sound unless the voice is known to speak (RB-HLR-ALR-350, reworded), and
+push-to-talk turns red instead of being hidden.
+
+## State on 2026-12-25
+- `rbvoice`: -10, -20, -35, -45, -46, -50, -60, -70 built, on `main`.
+- `roastbeef`: -30 built, on `master`. Its display test, `test/display/test_keypad_voice.py`, has no
+  `Covers:` tag yet, so this file does not say `built`.
+- `rb-manuals`: -80 has a draft in `rbvoice/docs/choose-voice-functions.md`.
+- Nothing on the bench.

@@ -48,8 +48,8 @@ Every product gets these, so they work the same way everywhere:
 - Off means off: not started, not loaded, its hardware free.
 - The program publishes **what works**, not what is configured. On, but failed at the start, is
   published as not working.
-- **Find who relies on the function**, and what they do when it is off. *(The RB-01 display mutes its
-  alert sound because the voice speaks the alert. With the voice switched off, neither is heard.)*
+- **Find who relies on the function**, and what they do when it is off. *(The RB-01 display muted its
+  alert sound because the voice speaks the alert. With the voice switched off, neither was heard.)*
 - Test every combination of switches, and a fault in each function while the others run.
 
 ## When you stop
