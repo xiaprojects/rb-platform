@@ -22,5 +22,7 @@ Material like this belongs in a private companion repository, proposed as
 tools/check_public.sh
 ```
 
+No file that `.gitignore` matches may be in the push, tracked or not ([AGENTS.md](../AGENTS.md#git)).
+
 It looks for the usual mistakes in the files git would publish. It cannot recognise a private
 idea or a copied paragraph, so read your diff as well.

@@ -18,7 +18,8 @@ The full process, with the rules on requirements, impacts and automated tests, i
    change. Name the pull request in the revision note. The manual is published after the merge,
    not before.
 6. **Open the pull request** in the product repository, linked to the requirement. State what you
-   tested and what you did not. Put first what the owner has to decide.
+   tested and what you did not. Put first what the owner has to decide. It holds no file that
+   `.gitignore` matches: never use `git add -f` ([AGENTS.md](AGENTS.md#git)).
 7. **The function owner reviews and merges.** A change to a shared interface also needs the
    owner of the other side ([docs/owners.md](docs/owners.md)).
 8. **Update the state** in the requirement and the roadmap: built, bench or flown.

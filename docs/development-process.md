@@ -63,6 +63,9 @@ On a branch or worktree of its own ([AGENTS.md](../AGENTS.md#git)). One commit f
 (requirements and design, implementation, tests), each naming the issue: `<Feature>: tests #N`. The
 repository's checks pass at every commit. If a check needs the tests to pass, join those two.
 
+Files that `.gitignore` matches stay out of commits and pull requests, also when git already tracks
+them, and `git add -f` is not used. The check to run before a push is in [AGENTS.md](../AGENTS.md#git).
+
 ## 4. Automated test
 
 - Each requirement has at least one test for the normal case and one for the abnormal case:

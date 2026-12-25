@@ -78,9 +78,15 @@ personal data, no registrations or flight logs, no copyrighted standards, nothin
   agent works there, use your own worktree, started from the published main branch:
   `git fetch && git worktree add -b <branch> <folder> origin/<main>`. Starting from the local main
   branch can publish someone's unpushed commits.
-- Stage files by path, never `git add -A`. Then read `git show --stat`: one ignored path makes
-  `git add` refuse the whole list, and the next check then tests the wrong commit. In `roastbeef`,
-  `docs/` and `web/plates/` are ignored although they hold tracked files: use `git add -f <file>`.
+- Stage files by path, never `git add -A`, then read `git show --stat`.
+- **Never commit a file that `.gitignore` matches, and never use `git add -f` (`--force`).** The
+  owner keeps those files local on purpose. This also holds for an ignored file that git already
+  tracks: `git add <file>`, `git add -u` and `git commit -a` can stage it without `-f`. A general
+  request ("commit the rest", "a pull request for what is left") does not lift the rule. Leave the
+  file as it is on disk, name it in your report, and let the owner decide. Do not edit `.gitignore`
+  to get around it.
+- Before you push, this must print nothing (`<main>` is the published main branch):
+  `git diff --name-only origin/<main>... | git check-ignore --no-index --stdin`
 - An agent never merges and never approves. The function owner does
   ([docs/owners.md](docs/owners.md)). A trial approval, if the owner asks for one, is a comment
   that says it is simulated. It counts for nothing.
