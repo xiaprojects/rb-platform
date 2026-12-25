@@ -42,7 +42,7 @@ A requirement is never changed to match a bug.
 
 | Impact | Question |
 |---|---|
-| Safety | What does the pilot see or hear if this is wrong, late or missing? Does it change a hazard or a mitigation in the product's hazard assessment (FHA)? |
+| Safety | What does the pilot see or hear if this is wrong, late, missing or switched off? Who relies on it and stays silent because of it? Does it change a hazard or a mitigation in the product's hazard assessment (FHA)? |
 | Pilot | What changes in the cockpit: display, voice, controls, workload? |
 | Shared data | Which [contracts](contracts.md) change, and which readers did you find? What do old versions in the field do? |
 | Privacy and security | Does something new leave the aircraft, or can something new command it? |
@@ -91,7 +91,8 @@ tools/check_requirements.py --repo ../rbvoice        # and the Covers: tags of a
 ```
 
 A requirement file may say `built` only when every requirement with method `test` has a test. When
-you give the tool all the repositories of that requirement, it fails if one is missing.
+you give the tool all the repositories of that requirement, it fails if one is missing. A worktree or
+a clone under another folder name is recognised by its `origin`.
 
 ## 5. Review and merge
 

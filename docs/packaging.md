@@ -123,6 +123,12 @@ For `roastbeef` this leaves out `deviation.json`, `navigation.json` and `keypad.
 An addon changes `COMPONENT` and removes the `roastbeef only` block. It then has to leave its own
 configuration out of the package.
 
+`rbvoice` shows a way that needs no list of exceptions: everything a builder may edit is shipped only in
+`/opt/addons/rbvoice/defaults/`, and `install-defaults.sh`, run by `postinst` and `make install`, copies
+a file to its place when the unit has none. One `make stage` rule lists the files for all three. The
+price: a unit keeps its old settings files, so new code must work with them, and a release note says
+which default changed.
+
 ### What an OTA package must not do
 
 - **Contain folder entries.** On the unit `/lib` is a link to `/usr/lib`. An archive with an entry for
@@ -229,7 +235,8 @@ The rest of the release is in the [development process](development-process.md#6
 | `roastbeef` | CI, on `master` and pull requests | by hand, on a unit | every branch, `ota/build_ota.sh`, the version file in the DEB, `--root-owner-group`, a DEB that keeps the pilot's settings |
 | `rb-addons-template`, `rb-radar-altimeter` | no | CI, on the main branch and pull requests | the DEB, every branch, a whole number in the version file (now `0.1.0`) |
 | `rb-ems-go` | no | by hand, on a unit. The `.tgz` from CI has another layout | the DEB, the OTA package in CI, every branch |
-| `rbvoice`, `rb-vor`, `rb-sdr-radio`, `rb-cloud-upload` | no | by hand, on a unit | the DEB, the OTA package in CI, every branch |
+| `rbvoice` | CI, every push | CI, from the DEB | a run on a unit. The Python environment and the speech models are in neither file |
+| `rb-vor`, `rb-sdr-radio`, `rb-cloud-upload` | no | by hand, on a unit | the DEB, the OTA package in CI, every branch |
 | `rb-taskmanager` | `make deb`, by hand | no | CI, the OTA package and its version file |
 | `rb-llm` | no | no | everything |
 

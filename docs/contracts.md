@@ -10,6 +10,7 @@ page.
 | Any service → alerts | `POST /alert` with type, title, optional `Tts` | `roastbeef/docs/http-api.md`, `rbvoice/docs/tts-integration.md` | event type numbers are never reused or renumbered |
 | RB-01 → voice | WebSocket `/alerts`; `Tts` empty means silent | `rbvoice/docs/tts-integration.md` | |
 | RB-01 ↔ voice page | bridge keys `voice_trigger`, `voice_wakeword` | `rbvoice/docs/voice-control.md` | only a change from 0 to 1 is a press |
+| Voice → RB-01 | bridge keys `voice_recognition`, `voice_tts`: 1 = works, 0 = off or failed; `voice_tts` is 0 also when alerts are not spoken. Written by `rbvoice` only, and again after RB-01 restarts | `rbvoice/docs/voice-control.md` | the display plays its own alert sound unless `voice_tts` is 1. A key missing with `voice_wakeword` present is an old rbvoice, which recognises and speaks; both missing is no rbvoice. The last value stays when rbvoice stops or crashes |
 | RB-01 → round instruments, tablets | NMEA/FLARM and GDL90 | `roastbeef/docs/integration/`, `rb-esp/main/RB/` | field order is shared by a Go writer and a C reader |
 | RB-02, RB-11 → RB-01 | `$RBATT`, `$RBAIR` over USB | `roastbeef/docs/integration/slave-nmea-display-format.md` | silence means invalid. Fields are only added at the end |
 | Engine rules | `rbvoice-aircraft-rules.json` | `rbvoice`, `roastbeef/main/ems.go` | a colour band changes both the voice and the alerts |
