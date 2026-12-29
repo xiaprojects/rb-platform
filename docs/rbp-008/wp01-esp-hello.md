@@ -2,8 +2,8 @@
 
 [All packages](README.md) · Repository `rb-esp` · Requirements RBP-008-10, -24 · Size S · Needs nothing
 
-**State, 2026-12-29:** built in `rb-esp` (host tests, and images for the ESP32-S3 and the ESP32-P4), committed on a branch that is
-not published yet, not on the bench.
+**State, 2026-12-29:** built and merged, [rb-esp #164](https://github.com/xiaprojects/rb-esp/pull/164). Host tests only: the check
+on a display is not done.
 `BuildMachine-2.0.bat` is changed but was not run.
 
 ## Goal
