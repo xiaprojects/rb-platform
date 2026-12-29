@@ -1,6 +1,6 @@
 # RBP-015: Knob, buttons and RB-12 move the pages of a display
 
-State: draft · Repositories: `rb-remote-sensor`, `roastbeef`, `rb-esp` · Issue: #10 (step 1) · Owner: xiaprojects
+State: ready · Repositories: `rb-remote-sensor`, `roastbeef`, `rb-esp` · Issue: #10 (step 1) · Owner: xiaprojects
 
 ## Problem
 To change the page of a display the pilot must touch that display. It can be out of reach, or have no touch: an RB-02 without touch has no input at all. A cheap knob with

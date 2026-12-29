@@ -2,8 +2,9 @@
 
 [All packages](README.md) · Repository `rb-remote-sensor` · Requirements RBP-008-12, -26, -28 · Tags RB11-HLR-SYS-120, -130 · Size S · Needs nothing
 
-**State, 2026-12-29:** part 1, the hello, is built and on the main branch of `rb-remote-sensor` (host tests, not on the bench). Part 2,
-the confirmations, is open.
+**State, 2026-12-29:** built and merged in `rb-remote-sensor`, not on the bench. Part 1, the hello:
+[c0b4df6](https://github.com/xiaprojects/rb-remote-sensor/commit/c0b4df6). Part 2, the confirmations:
+[#6](https://github.com/xiaprojects/rb-remote-sensor/pull/6), commit 7685443.
 
 ## Goal
 1. A hello `$RBDSP` at the start and every 10 s, from the sensor node and the engine node.
