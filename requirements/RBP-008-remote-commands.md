@@ -146,7 +146,7 @@ Fourteen work packages, one pull request each, with their order, the frozen inte
 - Priorities P2 and P3 of the RB-02 family: requirements of their own when P1 is built.
 - A check of speed or flight state: [RBP-009](RBP-009-remote-command-speed-check.md).
 - Commands that RB-01 sends by itself, such as the QNH.
-- Commands over Wi-Fi or Bluetooth to a device.
+- Commands over Wi-Fi or Bluetooth to a device. A phone to an RB-02 without touch: [RBP-014](RBP-014-phone-remote-rb02.md).
 - An address in the command (`@serial`) for several devices on one wire.
 - A copy of each device's calibration kept in RB-01.
 - Showing RB-01's version on an RB-02.

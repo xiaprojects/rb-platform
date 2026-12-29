@@ -19,9 +19,13 @@ Everything else here is planned. RB-01 sends no command and reads no hello yet.
 | Part | Job |
 |---|---|
 | Device | Says what it is and what it obeys. Checks each command again, and confirms it |
-| RB-01 | The only sender in the aircraft. Offers what the device obeys, asks the pilot to confirm, logs |
+| RB-01 | The only sender of these commands in the aircraft. Offers what the device obeys, asks the pilot to confirm, logs |
 | PC on the device's USB | Sends any command, for the workshop |
-| Wi-Fi, Bluetooth | Never carry a command to a device. RB-01 never forwards one |
+| Wi-Fi | Never carries a command to a device. RB-01 never forwards one, to anybody |
+| Bluetooth | The same today. **Planned, [RBP-014](../requirements/RBP-014-phone-remote-rb02.md):** a phone that is paired with an RB-02 without touch sends it these commands directly |
+
+**The other direction**, planned: a knob or an RB-12 sends `$RBCMD` to RB-01 or an RB-02, to change what a display shows. Other names:
+[display-control/interfaces.md](display-control/interfaces.md). A name of one table is never used in the other. The whole map: [device-commands.md](device-commands.md).
 
 ## Handshake
 

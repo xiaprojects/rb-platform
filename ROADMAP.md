@@ -16,6 +16,12 @@ Updated 2026-12-28. The order is a proposal until the maintainer confirms it. St
 | [RBP-007](requirements/RBP-007-emc-listen.md) | Listen to AM and FM with the EMC scanner | rb-emc-scanner | planned | after RBP-006 has run on the bench |
 | [RBP-008](requirements/RBP-008-remote-commands.md) | Set up RB-02, RB-04 and RB-11 from RB-01, and see their software version | rb-esp, rb-remote-sensor, roastbeef, rb-manuals | planned | **yes**: [fourteen packages](docs/rbp-008/README.md), most of them in parallel. Safety impact |
 | [RBP-009](requirements/RBP-009-remote-command-speed-check.md) | Speed check: no risky remote command while the aircraft moves | roastbeef | planned | after RBP-008; the owner decides when |
+| [RBP-015](requirements/RBP-015-display-navigation.md) | A knob with buttons, then an RB-12, move the pages of a display | rb-remote-sensor, roastbeef, rb-esp | planned | [steps 1 to 3](docs/display-control/README.md), step 1 first. Before RBP-012 and RBP-013. Safety impact |
+| [RBP-016](requirements/RBP-016-rb12-autopilot-radio.md) | RB-12 stops the autopilot guidance, goes home, swaps the radio channels, and shows both | roastbeef, rb-esp | planned | [steps 4 and 5](docs/display-control/README.md), after RBP-015. Needs the owner's agreement before the code. Safety impact |
+| [RBP-011](requirements/RBP-011-remote-displays.md) | Open pages and panels of another display from a tablet | roastbeef | planned | when confirmed: [two small packages](docs/cockpit-controls/README.md). Safety impact |
+| [RBP-012](requirements/RBP-012-control-node.md) | Real knobs and keys for RB-01, over USB | rb-remote-sensor, roastbeef | planned | when confirmed: [packages](docs/cockpit-controls/README.md). Safety impact |
+| [RBP-013](requirements/RBP-013-rb12.md) | RB-12: a small display that controls RB-01 and shows its state | rb-esp, roastbeef | planned | when confirmed: [packages](docs/cockpit-controls/README.md). Safety impact |
+| [RBP-014](requirements/RBP-014-phone-remote-rb02.md) | Control an RB-02 without touch from an Android or iOS phone, over Bluetooth | rb-esp, rb-avionics-remote-android, rb-avionics-remote-ios | planned | when confirmed: [packages CC16 to CC19](docs/cockpit-controls/README.md). Needs RBP-008 WP3 and WP4. Safety impact |
 
 ## Safety points, ready to pick
 
