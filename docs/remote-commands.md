@@ -61,7 +61,7 @@ There is no session and no login. Either side can restart at any time, and the n
 | 15 | **protocol version** | new | new | new |
 | 16 | **command groups** it obeys, hexadecimal | new | new | 0 |
 | 17 | chip: `esp32s3`, `esp32p4`, `esp32c3` | new | new | empty |
-| 18 | image name: the template it was built from | new | new | empty |
+| 18 | image name: [which firmware file](#the-image-name) this is | new | new | empty |
 
 - **Software version** is text to show. Never compare it: a build without a tag has a date there.
 - **Protocol version** is a whole number, now 1. A device with version N obeys every command of its groups marked N or
@@ -69,13 +69,13 @@ There is no session and no login. Either side can restart at any time, and the n
 - **Groups** are needed because the product alone does not tell: only some RB-02 builds have a compass, and an RB-11 is
   either a sensor node or an engine node. A device that sends a hello but obeys nothing yet sends `0`.
 - **Chip and image** say which firmware file fits the device: the firmware update over USB needs them. The display size and
-  the letters do not tell a GPS build from a wired traffic one with certainty.
+  the letters do not tell it: 26 of the 80 templates of `rb-esp` (2026-12-27) share theirs with another one.
 - Fields 15 to 18 come together, in one release. A text field holds letters, digits, `.`, `-` and `_` only.
 - The sentence can be longer than 82 characters, as it is today. `$RBCMD` cannot.
 - RB-01 ignores a hello of product 1: an RB-09 prints back every line it receives.
 
 Example, an RB-02 with every group but the two of RB-11:
-`$RBDSP,2,28,1.7.5,TMI,F412FA9C1E20,0,0,3600,1,12.31,ATT,7,183420,29812,1,27FF,esp32s3,RB-02-TOUCH-30hz-GPS-2.8*hh`
+`$RBDSP,2,28,1.7.5,TMI,F412FA9C1E20,0,0,3600,1,12.31,ATT,7,183420,29812,1,27FF,esp32s3,RB-02-TOUCH-30hz-GPS-2.8-20MHz*hh`
 
 | Bit | Group | Bit | Group |
 |---|---|---|---|
@@ -90,6 +90,24 @@ Example, an RB-02 with every group but the two of RB-11:
 
 RB-11 sensor node: `2BF0`, or `2AF0` without a GPS port. RB-11 engine node: `3000`. RB-04: `1001`, and `5001` when its
 numbers have colours.
+
+### The image name
+
+Field 18 is one text that names the firmware variant. The build makes it, as `RB_IMAGE_NAME` in `rb-esp` and `RS_TEMPLATE_NAME` in
+`rb-remote-sensor`. To find the file for an update, compare it **whole** with the names of the files offered; do not take it apart.
+
+| Part | Example | When |
+|---|---|---|
+| released name, without the version | `RB-02-TOUCH-30hz-GPS-2.8`, `RB-11-C3-EMS-K9` | always |
+| pixel clock | `-18MHz`, `-19MHz`, `-20MHz` | `rb-esp`, only a display that is built for several clocks: 2.1, 2.8 and 4.0 |
+| public build | `-public` | `rb-esp`, built without the closed sources: not a release |
+
+- The released name is the one of the file, not always the one of the template: `BuildMachine-Template-RB-02-TOUCH-30hz-TRAFFIC-2.8.h`
+  is released as `RB-05-TOUCH-30hz-TRAFFIC-2.8`.
+- **The version is not in it** (field 3 has it), so that the name stays the same from one release to the next.
+- **Empty means unknown**: a build made by hand, or `rb-esp` 1.7.4 and older. Ask the user which file is right; never guess it from the other fields.
+- A released name is never changed and never used for something else: a device in the field would no longer find its update.
+- Check the chip (field 17) too before writing a file.
 
 ## The command line
 

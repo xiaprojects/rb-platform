@@ -13,17 +13,17 @@ The hello, the handshake, the groups, the priorities and every command: [remote-
 # rb-esp 1.7.4, 14 fields: obeys nothing
 $RBDSP,2,28,1.7.4,TMI,F412FA9C1E20,0,0,3600,1,12.31,ATT,7,183420,29812*26
 # RB-02 with all P1 groups, no compass
-$RBDSP,2,28,1.7.5,TMIAGU,F412FA9C1E20,0,0,3600,1,12.31,ATT,7,183420,29812,1,21F,esp32s3,RB-02-TOUCH-30hz-USB-2.8*2C
+$RBDSP,2,28,1.7.5,TMIAGU,F412FA9C1E20,0,0,3600,1,12.31,ATT,7,183420,29812,1,21F,esp32s3,RB-02-TOUCH-30hz-USB-2.8-20MHz*7C
 # RB-02 with WP1 and not WP4
-$RBDSP,2,28,1.7.5,TMIAGU,F412FA9C1E20,0,0,3600,1,12.31,ATT,7,183420,29812,1,0,esp32s3,RB-02-TOUCH-30hz-USB-2.8*59
+$RBDSP,2,28,1.7.5,TMIAGU,F412FA9C1E20,0,0,3600,1,12.31,ATT,7,183420,29812,1,0,esp32s3,RB-02-TOUCH-30hz-USB-2.8-20MHz*09
 # RB-11 sensor node
 $RBDSP,11,,1.0,,A1B2C3D4E5F6,,,120,1,,,,,,1,2AF0,esp32c3,RB-11-C3-GY91-GNSS-USB*6F
 # RB-11 engine node
 $RBDSP,11,,1.0,,A1B2C3D4E5F7,,,120,1,,,,,,1,3000,esp32c3,RB-11-C3-EMS-K9*37
 # RB-04 with all P1 groups
-$RBDSP,4,28,1.7.5,TUE,F412FA9C1E21,0,0,3600,1,12.31,EMS,0,183420,29812,1,1001,esp32s3,RB-04-TOUCH-30hz-EMS-USB-2.8*44
+$RBDSP,4,28,1.7.5,TUE,F412FA9C1E21,0,0,3600,1,12.31,EMS,0,183420,29812,1,1001,esp32s3,RB-04-TOUCH-30hz-EMS-USB-2.8-20MHz*14
 # RB-04 when its numbers have colours (WP14)
-$RBDSP,4,28,1.7.6,TUE,F412FA9C1E21,0,0,3600,1,12.31,EMS,0,183420,29812,1,5001,esp32s3,RB-04-TOUCH-30hz-EMS-USB-2.8*43
+$RBDSP,4,28,1.7.6,TUE,F412FA9C1E21,0,0,3600,1,12.31,EMS,0,183420,29812,1,5001,esp32s3,RB-04-TOUCH-30hz-EMS-USB-2.8-20MHz*13
 # RB-01
 $RBDSP,1,,v2.4.3,,,,,5400,,,,,,,1,0,,*25
 # a setting
@@ -171,7 +171,7 @@ func deviceHello(dev string, now time.Time) (rbdspHello, bool)
 [
   {"device": "/dev/serialout_nmea0", "available": true, "source": "hello", "ageMs": 3100,
    "product": 2, "version": "1.7.5", "serial": "F412FA9C1E20", "features": "TMIAGU",
-   "protocol": 1, "groups": "21F", "chip": "esp32s3", "image": "RB-02-TOUCH-30hz-USB-2.8"},
+   "protocol": 1, "groups": "21F", "chip": "esp32s3", "image": "RB-02-TOUCH-30hz-USB-2.8-20MHz"},
   {"device": "/dev/ttyACM3", "available": false, "source": "none", "ageMs": -1,
    "product": 0, "version": "", "serial": "", "features": "",
    "protocol": 0, "groups": "0", "chip": "", "image": ""}
