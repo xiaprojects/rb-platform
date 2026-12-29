@@ -167,9 +167,14 @@ Fourteen work packages, one pull request each, with their order, the frozen inte
 9. An RB-04 without touch chooses with the knob, when the knob is integrated. No command for it (2026-12-26).
 10. A red gauge that is not selected gives no sign on RB-04: accepted for now as technical debt (2026-12-26), see
    [WP14](../docs/rbp-008/wp14-rb04-numbers.md).
+11. The image name (field 18) is one text made by the build, and it alone says which firmware file fits: with the pixel clock where a display has
+   several, and `-public` for a build without the closed sources (2026-12-27).
 
 ## Open questions
 1. **`MAGCAL,ACCEPT`:** RB-02 waits for it, RB-11 stores a good result at once. Kept as it is, unless the owner wants one way.
 2. **`EMSBAR`, white below `green`:** today a cold engine shows green. White is what RB-01 shows. It appears only after `EMSBAR` sets it.
 3. **`$RBEMS`, 5 s** without a new value before the field is empty (-37): a proposal.
-4. **`LIGHT,0`** makes the screen dark, which looks like a failure. Allowed here.
+4. **A group says more than an RB-11 obeys** (found while building WP2, 2026-12-27). RB-11 announces LINK but does not know `NMEAOUT`, and its
+   engine node announces ENGINE but does not know `EMSBAR`: both are dropped in silence, while RB-01 would offer them. Proposal: RB-01
+   also checks the product (field 1) against the Devices column, so nothing on the wire changes. To decide before WP7 and WP9.
+5. **`LIGHT,0`** makes the screen dark, which looks like a failure. Allowed here.

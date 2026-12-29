@@ -2,6 +2,9 @@
 
 [All packages](README.md) · Repository `rb-remote-sensor` · Requirements RBP-008-12, -26, -28 · Tags RB11-HLR-SYS-120, -130 · Size S · Needs nothing
 
+**State, 2026-12-29:** part 1, the hello, is built and on the main branch of `rb-remote-sensor` (host tests, not on the bench). Part 2,
+the confirmations, is open.
+
 ## Goal
 1. A hello `$RBDSP` at the start and every 10 s, from the sensor node and the engine node.
 2. Each node confirms exactly the commands that it carries out. Today the sensor node also confirms `TCCAL`, which it ignores, and the
@@ -21,7 +24,8 @@
   driver, because old attitude is worse than none. Only `$RBDIA` is excepted. A hello must be excepted too, or an identity throws away
   attitude data. Put the decision in a small pure function in `rs_core`, so that a host test can reach it.
 - Groups: sensor node `2BF0`; without a GPS port of its own `2AF0` (`has_gps_port()` in `rs_node.c` knows); engine node `3000`.
-- `RS_TEMPLATE_NAME` is the image name, `RS_VERSION` the version. The serial number is made in `app_main.c` and `app_ems.c`.
+- `RS_TEMPLATE_NAME` is the [image name](../remote-commands.md#the-image-name), sent as it is as field 18, the last one; `RS_VERSION` is the version.
+  The name must be the one of the released file, without the version. The serial number is made in `app_main.c` and `app_ems.c`.
 - The core has no clock: the time comes in as `now_us`. Send the first hello at the first step, then every 10 s.
 - **Keep the two start texts** of `rs_usb_log_start()`: an RB-01 without WP5 has only them.
 - `rs_node_receive()` calls `say(…, "SYS", line)` for every command it can read, before `execute()`. In the node only `TCCAL` is wrong. In
