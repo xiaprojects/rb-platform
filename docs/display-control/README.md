@@ -79,7 +79,8 @@ A builder needs: for 1a an ESP32-C3, a knob and four buttons; for 1b a Linux PC,
 
 ## Open decisions
 Decided on 2026-12-29: the keys on RB-01 follow the JavaScript mapping, the QNH stays on `UP` and `DOWN`, two defaults are allowed ([RBP-015](../../requirements/RBP-015-display-navigation.md#decisions)).
-Open: two questions of [RBP-016](../../requirements/RBP-016-rb12-autopilot-radio.md#open-questions), and those of RBP-011 to RBP-014. Every page here says what is proposed until then.
+STOP needs the same permission as HOME, and "primary and secondary" are the active and the standby channel ([RBP-016](../../requirements/RBP-016-rb12-autopilot-radio.md#decisions)).
+Open: only the questions of RBP-011 to RBP-014, which are later.
 
 ## Before this and after this
 This replaces, for **navigation**, what [cockpit controls](../cockpit-controls/README.md) planned: `KEY`, `DSPKEY` and `DSPPAGE` become `NAV` and `SHOW`, and the list of allowed devices becomes the default switch.

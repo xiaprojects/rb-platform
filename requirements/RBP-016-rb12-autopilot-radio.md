@@ -77,6 +77,8 @@ The rules ask the owner's agreement before code that steers an autopilot is writ
 - Choosing a channel, volume, squelch; the altitude bug; the QNH: [RBP-013](RBP-013-rb12.md).
 - The same commands from an RB-11 or for an RB-02.
 
-## Open questions
-1. **STOP without the switch?** Proposed: STOP needs the same permission as HOME.
-2. **"Primary and secondary"** is read as the active and the standby channel of one radio. A second radio is shown too.
+## Decisions
+By the owner, 2026-12-29:
+
+1. **STOP needs the same permission as HOME.**
+2. **"Primary and secondary"** are the active and the standby channel of one radio. A second radio is shown too.
