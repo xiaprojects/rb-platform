@@ -116,7 +116,7 @@ miles wide far away and would miss a target close by.
 
 ## Calculation
 **[reference.py](../docs/rbp-019/reference.py) is the calculation, in four short functions, and [cases.csv](../docs/rbp-019/cases.csv) has 35 encounters with their results.**
-Go and C are tested against the same file: same level, seconds within 0.2. The reference was compared with a simulation in steps of 0.02 s on 1500
+Go and C are tested against the same file: same level, seconds within 0.2. The reference was compared with a simulation in steps of 0.02 s on 3000
 random encounters: no difference.
 
 For each target, with `T` the red or the amber time in seconds:
@@ -159,7 +159,7 @@ typedef struct {
     bool has_dz, has_trk, has_kt, has_fpm;
 } RB_ConflictTarget;
 /* 0..3 as on RB-01. *enters_s: seconds, or -1 */
-uint8_t RB_Conflict_Check(const RB_ConflictOwn *own, const RB_ConflictTarget *target, 
+uint8_t RB_Conflict_Check(const RB_ConflictOwn *own, const RB_ConflictTarget *target,
                           uint16_t amber_s, uint16_t red_s, float *enters_s);
 /* The two times of a setting: 0 off, 1 flarm, 2 tcas, 3 own. false = off */
 bool RB_Conflict_Timing(uint8_t timing, float altitude_ft, uint16_t own_amber_s, uint16_t own_red_s, uint16_t *amber_s, uint16_t *red_s);
