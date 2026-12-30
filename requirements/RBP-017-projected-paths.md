@@ -20,7 +20,7 @@ synthetic view only.
 
 ## Requirements
 "The path" is where an aircraft will be from now until the projection time, if it keeps its present ground speed and turn rate.
-"The projection time" is the setting of -20 (RB-01) or -50 (RB-02), 10 minutes by default. The numbers and formulas are in
+"The projection time" is the setting of -20 (RB-01) or -50 (RB-02), 1 minute by default. The numbers and formulas are in
 [Calculation](#calculation), the look in [Look](#look).
 
 **RB-01, own aircraft**
@@ -34,8 +34,8 @@ synthetic view only.
 - RBP-017-16: `roastbeef` shall end a curved path where it has turned 360°, also when the projection time is longer.
 - RBP-017-18: `roastbeef` shall draw no path of the own aircraft without a GPS fix, when the last fix is older than 3 s, or below 30 kt of ground
   speed; once removed for speed, it shall come back at 35 kt.
-- RBP-017-20: `roastbeef` shall keep the projection time in `stratux.conf` as `Projection_Minutes`, a whole number from 0 to 20, 10 when it is
-  missing, 0 for no path at all; it shall refuse another value sent to `/setSettings`, and use 10 for one found in the file and log it.
+- RBP-017-20: `roastbeef` shall keep the projection time in `stratux.conf` as `Projection_Minutes`, a whole number from 0 to 20, 1 when it is
+  missing, 0 for no path at all; it shall refuse another value sent to `/setSettings`, and use 1 for one found in the file and log it.
 - RBP-017-22: `roastbeef` shall redraw the path within 1 s of each fix, and let the pilot switch it off on the map, with the other layers.
 - RBP-017-24: `roastbeef` shall draw the same path on the 2D radar, cut at the edge of the outer ring.
 
@@ -77,10 +77,11 @@ Points at most 5° of turn apart. Both test suites use this table, with a tolera
 | 120 kt | 000 | −3°/s | 30 s | 0.637 | −0.637 |
 | 120 kt | 000 | +3°/s | 10 min | ends at 120 s, back at the aircraft | |
 
-**Why the curve ends at 360°.** At the standard 3°/s, 10 minutes are five turns on the same circle. After the first one nothing new is drawn.
+**Why the curve ends at 360°.** At the default of 1 minute the standard 3°/s is half a turn. With a longer time, 10 minutes for example,
+it is five turns on the same circle: after the first one nothing new is drawn.
 
-**Why 1.0°/s.** The terrain function of RB-01 projects a turn from the same value. Over 10 minutes a small error grows: 0.3°/s of GPS noise would bend a
-straight flight by 180°. To be confirmed on recorded flights (see Verification).
+**Why 1.0°/s.** The terrain function of RB-01 projects a turn from the same value. A small error grows with the time: 0.3°/s of GPS noise would bend a
+straight flight by 18° in 1 minute, and by 180° in 10. To be confirmed on recorded flights (see Verification).
 
 **Why not `GPSTurnRate`.** RB-01 works it out only while no IMU is connected, and it is 0 otherwise (`main/terrain.go`, `turnRate()`).
 
@@ -106,21 +107,21 @@ What others do:
 - Boeing 737, seen in search results only: a curved trend of 30, 60 and 90 s in segments, fewer at short range.
 - FAA AC 20-172B, Appendix 2, has the symbols for traffic displays. It could not be opened: **to be read before the traffic steps**.
 
-A curve over 10 minutes is therefore **longer than what these products draw**. It is what the owner asked for; the 360° limit and the
-minute marks are there to keep it readable.
+The default of 1 minute is therefore the same as Garmin's, and there a curve is usual. A curve over a longer time, which the pilot can set, is
+**longer than what these products draw**: the 360° limit and the minute marks are there to keep it readable.
 
 ## Impact
 | Impact | Answer |
 |---|---|
 | Safety | **Yes.** A wrong or old line can mislead about airspace, terrain or traffic. Mitigations: no line without a current fix or report (-18, -34), hysteresis against flicker (-12, -18), no alert. Nothing else uses the lines: terrain alerts, autopilot and voice do not change. Related rows of the RB-01 hazard assessment: FHA-NAV-2, FHA-TRF-2. A new row for a misleading projection is needed, its class for the owner |
-| Pilot | New lines on two pages of each product. More clutter with much traffic: 10 min at 450 kt are 75 NM, so the layer can be switched off (-36). No new action in flight |
-| Shared data | One new setting, `Projection_Minutes`, in `/getSettings` and `/setSettings`. An old display ignores it; a new display with an old daemon uses 10. No sentence changes. RB-02 has its own setting: it does not read `stratux.conf` |
+| Pilot | New lines on two pages of each product. More clutter with much traffic: 1 min at 450 kt is 7.5 NM, and 75 NM if the pilot sets 10 min, so the layer can be switched off (-36). No new action in flight |
+| Shared data | One new setting, `Projection_Minutes`, in `/getSettings` and `/setSettings`. An old display ignores it; a new display with an old daemon uses 1. No sentence changes. RB-02 has its own setting: it does not read `stratux.conf` |
 | Privacy and security | None. Nothing leaves the aircraft |
 | Manuals | RB-01 and RB-02 pilot manuals: radar and map pages, what the line is not, the setting |
 | Certification records | `roastbeef`: new `RB-HLR` requirements, one FHA row, `docs/settings-reference.md`. `rb-esp`: its FHA |
 
-`Projection_Minutes` is 10 also after an update, so the lines appear without being switched on. This is an exception to
-["missing means as before"](../docs/parallel-work.md#a-switch-for-a-function), because the owner asked for 10 as the default.
+`Projection_Minutes` is 1 also after an update, so the lines appear without being switched on. This is an exception to
+["missing means as before"](../docs/parallel-work.md#a-switch-for-a-function), because the owner asked for 1 as the default.
 
 ## Verification
 | Requirement | Method | How, or why not automated |
@@ -130,7 +131,7 @@ minute marks are there to keep it readable.
 | RBP-017-14 | test | Display test: 359° to 001°, the same fix sent ten times, 2 fixes, an IMU connected with `GPSTurnRate` 0 |
 | RBP-017-16 | test | Display test: 3°/s for 10 min ends after one turn |
 | RBP-017-18 | test | Display test: fix lost, last fix 3 s old, 29 / 32 / 35 kt both ways |
-| RBP-017-20 | test | Go: missing, 0, 10, 20, 21, −1, 1.5, a text. Display test: 0 draws nothing |
+| RBP-017-20 | test | Go: missing, 0, 1, 20, 21, −1, 1.5, a text. Display test: 0 draws nothing |
 | RBP-017-22 | test | Display test: time to redraw; layer off, kept after a reload |
 | RBP-017-24 | test | Display test: same shape as on the map, at each range, cut at the ring |
 | RBP-017-30 | test | Display test: end point for three targets |
@@ -198,7 +199,7 @@ Limits of the RB-02 map, found by reading the code, not measured:
 - Setting RB-02 from RB-01: later, with RBP-008.
 
 ## Decided by the owner, 2026-12-30
-1. The projection time is 10 minutes, configurable in `stratux.conf`.
+1. The projection time is 1 minute by default, configurable in `stratux.conf`. *(First 10 minutes, corrected the same day.)*
 2. The own path is curved in a turn, from the GPS.
 3. The own path on the RB-01 2D map comes first.
 
@@ -207,4 +208,4 @@ The draft has an answer for each. Questions 1 and 2 before the code of step 1.
 
 1. How long does the curve go on? *Draft: up to one full turn.* The alternative is 90°, as Garmin.
 2. Turn limits 1.0 and 0.5°/s, speed limits 30 and 35 kt: right for the slowest aircraft that uses RB-01?
-3. Is 10 minutes right for the traffic too, or does it get a shorter time of its own? *Draft: the same setting.*
+3. Does the traffic use the same setting as the own path? *Draft: yes.*
