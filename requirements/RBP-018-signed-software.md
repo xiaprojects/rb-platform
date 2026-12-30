@@ -1,6 +1,6 @@
 # RBP-018: Signed software and firmware
 
-State: ready
+State: draft
 Repository: `rb-platform`, `roastbeef`, `rb-esp`, `rb-remote-sensor` · Issue: #20 · Owner: xiaprojects
 
 ## Problem
@@ -171,6 +171,7 @@ others) need step 1's tool in their release too. Each gets its own issue **befor
 2. A package without a signature: refused or accepted after a warning, configurable when the software is compiled.
 3. A file with a wrong signature is refused in MANUAL too.
 4. Owners of a unit cannot add a key of their own. Who forks the software discusses it with the owner.
+5. This stays a plan. No code until the owner says that it starts.
 
 ## Open questions
 Before step 7: which build option the releases get. Until then they warn.
