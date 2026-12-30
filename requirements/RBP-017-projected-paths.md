@@ -1,6 +1,6 @@
 # RBP-017: Traffic and projected paths on the 2D radar and the 2D map
 
-State: draft
+State: ready
 Repository: `roastbeef`, `rb-esp` (the RB-02 radar page is in the closed traffic module) · Issue: #18 · Owner: xiaprojects
 
 ## Problem
@@ -117,7 +117,7 @@ The default of 1 minute is therefore the same as Garmin's, and there a curve is 
 | Pilot | New lines on two pages of each product. More clutter with much traffic: 1 min at 450 kt is 7.5 NM, and 75 NM if the pilot sets 10 min, so the layer can be switched off (-36). No new action in flight |
 | Shared data | One new setting, `Projection_Minutes`, in `/getSettings` and `/setSettings`. An old display ignores it; a new display with an old daemon uses 1. No sentence changes. RB-02 has its own setting: it does not read `stratux.conf` |
 | Privacy and security | None. Nothing leaves the aircraft |
-| Manuals | RB-01 and RB-02 pilot manuals: radar and map pages, what the line is not, the setting |
+| Manuals | RB-01, RB-02 and RB-07 pilot manuals: radar and map pages, what the line is not, the setting. The text is prepared in [manual-notes.md](../docs/rbp-017/manual-notes.md) and goes into a manual when its step is built |
 | Certification records | `roastbeef`: new `RB-HLR` requirements, one FHA row, `docs/settings-reference.md`. `rb-esp`: its FHA |
 
 `Projection_Minutes` is 1 also after an update, so the lines appear without being switched on. This is an exception to
@@ -202,10 +202,9 @@ Limits of the RB-02 map, found by reading the code, not measured:
 1. The projection time is 1 minute by default, configurable in `stratux.conf`. *(First 10 minutes, corrected the same day.)*
 2. The own path is curved in a turn, from the GPS.
 3. The own path on the RB-01 2D map comes first.
+4. The curve goes on for up to one full turn, not 90°.
+5. The limits are 1.0 and 0.5°/s of turn, and 30 and 35 kt.
+6. The traffic uses the same setting as the own path.
 
 ## Open questions
-The draft has an answer for each. Questions 1 and 2 before the code of step 1.
-
-1. How long does the curve go on? *Draft: up to one full turn.* The alternative is 90°, as Garmin.
-2. Turn limits 1.0 and 0.5°/s, speed limits 30 and 35 kt: right for the slowest aircraft that uses RB-01?
-3. Does the traffic use the same setting as the own path? *Draft: yes.*
+None. If the recorded flights of step 1 show that the limits of 5 are wrong, the owner decides again.
