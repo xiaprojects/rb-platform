@@ -1,0 +1,36 @@
+what,east_nm,north_nm,dz_ft,own_trk,own_kt,own_fpm,trk,kt,fpm,amber_s,red_s,level,enters_s
+"head-on, same height",0,4,0,0,120,0,180,120,0,60,60,3,52.5
+"head-on, not yet within the time",0,6,0,0,120,0,180,120,0,60,60,1,
+the same with 2 minutes,0,6,0,0,120,0,180,120,0,120,120,3,82.5
+"head-on, passes 0.7 NM to the right",0.7,3,0,0,120,0,180,120,0,60,60,2,34.3
+"head-on, passes 1.2 NM to the right",1.2,3,0,0,120,0,180,120,0,60,60,1,
+"from the right, constant bearing",1.5,1.5,0,0,120,0,270,120,0,60,60,3,34.4
+"from the right, passes behind",1.5,0,0,0,120,0,270,120,0,60,60,1,
+overtaken from behind,0,-1.5,100,0,100,0,0,180,0,60,60,3,45.0
+"goes away, 2 NM ahead",0,2,0,0,100,0,0,160,0,60,60,1,
+"goes away, but still inside",0,0.3,0,0,100,0,0,160,0,60,60,3,0.0
+"in formation, 0.3 NM",0.3,0,0,0,100,0,0,100,0,60,60,3,0.0
+"in formation, 0.8 NM",0.8,0,0,0,100,0,0,100,0,60,60,2,0.0
+"in formation, 1.5 NM",1.5,0,0,0,100,0,0,100,0,60,60,1,
+"head-on, 500 ft above, level",0,3,500,0,120,0,180,120,0,60,60,2,30.0
+"head-on, 1000 ft above, level",0,3,1000,0,120,0,180,120,0,60,60,1,
+"head-on, 1000 ft above, descends at 1000 ft/min",0,3,1000,0,120,0,180,120,-1000,60,60,3,37.5
+"the same, and we climb at 500 ft/min",0,3,1000,0,120,500,180,120,-1000,60,60,3,37.5
+"300 ft above, climbs at 2000 ft/min",0,3,300,0,120,0,180,120,2000,60,60,1,
+passes 0.98 NM to the side,0.98,3,0,0,120,0,180,120,0,60,60,2,42.0
+passes 1.02 NM to the side,1.02,3,0,0,120,0,180,120,0,60,60,1,
+"height not known, head-on",0,3,,0,120,0,180,120,0,60,60,2,37.5
+"height not known, passes 0.7 NM to the right",0.7,3,,0,120,0,180,120,0,60,60,1,
+"climb rate not known, 300 ft above",0,3,300,0,120,0,180,120,,60,60,3,37.5
+"track not known, 0.8 NM away",0.8,0,0,0,120,0,,120,0,60,60,2,0.0
+"track not known, 3 NM away",0,3,0,0,120,0,,120,0,60,60,0,
+"speed not known, 3 NM away",0,3,0,0,120,0,180,,0,60,60,0,
+"a balloon ahead: 0 kt, no track",0,1.5,0,0,120,0,,0,0,60,60,3,30.0
+"tracks 350 and 010, across north",0.8,0,0,10,120,0,350,120,0,120,120,3,25.9
+"head-on, FLARM times, 24 s before red",0,2.1,0,0,120,0,180,120,0,20,15,2,16.5
+"head-on, FLARM times, 18 s before red",0,1.7,0,0,120,0,180,120,0,20,15,2,10.5
+"head-on, FLARM times, 12 s before red",0,1.3,0,0,120,0,180,120,0,20,15,3,12.0
+"head-on, TCAS times at 3000 ft, 24 s before red",0,2.1,0,0,120,0,180,120,0,30,20,2,16.5
+"head-on, TCAS times at 3000 ft, 18 s before red",0,1.7,0,0,120,0,180,120,0,30,20,3,18.0
+"head-on, TCAS times at 3000 ft, 39 s before red",0,3.1,0,0,120,0,180,120,0,30,20,1,
+"height not known, FLARM times, 18 s before",0,1.7,,0,120,0,180,120,0,20,15,2,18.0
