@@ -10,8 +10,8 @@ types a command. Behind a panel this is often not possible. RB-01 already has th
 "The device" is an RB-02, RB-04, RB-05, RB-07, RB-09 or RB-11 on a USB port of RB-01. "The port" is the serial port of the device.
 "The hello" is its [`$RBDSP`](../docs/remote-commands.md#the-hello). "A package" is a firmware package of RB-Cloud, see [Contract](#contract).
 
-There are two modes. In **MANUAL** the user chooses the file and is responsible for it. In **AUTO** RB-01 chooses, and installs only a match (-60).
-A requirement that names no mode holds for both.
+The page has two modes. **AUTO**, shown first, offers for each device only the packages that match it (-60). **MANUAL**, behind a button, offers
+everything. In both, the user clicks install and confirms: RB-01 never starts an update by itself. A requirement that names no mode holds for both.
 
 **Choose the device and the file**
 
@@ -22,8 +22,8 @@ A requirement that names no mode holds for both.
   and the SHA-256.
 - RBP-010-16: `roastbeef` shall, in MANUAL, not refuse a file or a package because of its content, name or version, and shall say before the
   start that it does not check that it is right for the device, or that it is not a match (-60).
-- RBP-010-18: `roastbeef` shall, in MANUAL, start an update only after a confirmation that names the port, the USB serial number and the file, and says
-  if the device is the source of attitude, air data or heading in use.
+- RBP-010-18: `roastbeef` shall start an update only after the user has asked for it and accepted a confirmation that names the port, the USB
+  serial number and the file, and says if the device is the source of attitude, air data or heading in use.
 
 **Hold the port**
 
@@ -34,13 +34,15 @@ A requirement that names no mode holds for both.
 **Write**
 
 - RBP-010-28: `roastbeef` shall write the file from address `0x0`, without changing a byte that it writes, and shall say in the confirmation
-  of MANUAL that the update is to be done on the ground.
+  that the update is to be done on the ground.
 - RBP-010-30: `roastbeef` shall leave the settings and the compass calibration of the device as they were, and shall, when it cannot tell
-  where they are in the file, say in the confirmation of MANUAL that they can be erased, and install nothing in AUTO.
-- RBP-010-32: `roastbeef` shall, in MANUAL, report success only when the update program ends without error and a device with the same USB serial
-  number is back within 15 s.
+  where they are, say in the confirmation that they can be erased.
+- RBP-010-32: `roastbeef` shall report success only when the update program ends without error and, within 30 s, the device with the same USB
+  serial number sends a hello with the image name and the number of the package. When the program ends without error and the device is back
+  but this hello does not come, or an uploaded file has no name to compare, it shall say "written, not confirmed" and what the hello says. When
+  the device is not back within 30 s, it shall report a failure.
 - RBP-010-34: `roastbeef` shall stop the update program and report a failure when it prints nothing for 60 s.
-- RBP-010-36: `roastbeef` shall offer, after a failure in either mode, to run the update program again on the device with the same USB serial number, also
+- RBP-010-36: `roastbeef` shall offer, after a failure, to run the update program again on the device with the same USB serial number, also
   when its port number has changed, with the same file and no new upload, and shall
   not do it by itself.
 - RBP-010-38: `roastbeef` shall release the port at the end of every update, whatever its result, and use it again within 15 s if the
@@ -68,23 +70,21 @@ A requirement that names no mode holds for both.
 - RBP-010-60: `roastbeef` shall call a package a match only when its image name is the whole of field 18 of the hello of that device, neither
   is empty, and its number is higher than the number of the version in field 3.
 
-**AUTO**
+**AUTO and MANUAL**
 
-- RBP-010-62: `roastbeef` shall have the modes MANUAL and AUTO, start in MANUAL until the user chooses AUTO, and keep the choice after a restart.
-- RBP-010-64: `roastbeef` shall, in AUTO, look for matches and install them without a confirmation, and install nothing else.
-- RBP-010-66: `roastbeef` shall start an update in AUTO only with a valid GPS fix, after 2 minutes without movement, and with no flight since
-  RB-01 was switched on.
-- RBP-010-68: `roastbeef` shall, in AUTO, try a package once on a device, and after a failure show an error and not try it again by itself.
-- RBP-010-70: `roastbeef` shall, in AUTO, report success only when the update program ends without error and, within 30 s, the device with the
-  same USB serial number sends a hello with the image name and the version of the package.
+- RBP-010-62: `roastbeef` shall open the page in AUTO, and show in MANUAL, behind a button, every package and the upload of a file (-14).
+- RBP-010-72: `roastbeef` shall, in AUTO, offer for each device only its matches (-60), and say why when there is none: no hello, no image name,
+  a version without a number, no newer package, or no list from RB-Cloud.
+
+The numbers -64, -66, -68 and -70 are withdrawn and not used again.
 
 ## Impact
 | Impact | Answer |
 |---|---|
-| Safety | Yes. The device is off during the update, and a wrong or incomplete firmware leaves it off or wrong afterwards. **MANUAL:** RB-01 does not check the file (-16) and **does not prevent an update in flight** (owner's decisions). What remains: the confirmation and its warnings (-16, -18, -28), and success only after the device is back (-32). **AUTO:** a device goes off with nobody asking for it. Controls: off until chosen (-62), only a match (-60), only on the ground and before the first flight (-66), one attempt (-68), success only when the device says what it now is (-70). Not covered: an aircraft that waits 2 minutes before take-off meets -66, see [Open questions](#open-questions). Both: the comparison with another source before flight, in the manuals. The hold must never stay on: the port would be dead in flight (-38). A new hazard row is needed |
-| Pilot | A new panel on the OTA page, with the choice of the mode. The settings and the compass calibration stay (-30) |
+| Safety | Yes. The device is off during the update, and a wrong or incomplete firmware leaves it off or wrong afterwards. RB-01 never starts an update by itself (-18), but **does not prevent one in flight** (owner's decision), and in MANUAL it does not check the file (-16). What remains: only matches are offered first (-62, -72), the confirmation and its warnings (-16, -18, -28), success only when the device says what it now is (-32), and the comparison with another source before flight, in the manuals. The hold must never stay on: the port would be dead in flight (-38). A new hazard row is needed |
+| Pilot | A new panel on the OTA page, with the packages that fit each device, and a button for all the others. The settings and the compass calibration stay; if RB-01 cannot tell, it says so before the start (-30) |
 | Shared data | No sentence and no field changes. The version in the hello, until now only text to show, is compared. RB-01 depends on the names of the packages and on the form of the firmware files: see [Contract](#contract) |
-| Privacy and security | Anybody on the RB-01 network can replace the firmware of a device (owner's decision), as they can update RB-01 today. No password, no signature: in AUTO, what RB-Cloud offers is installed without a question. Nothing leaves the aircraft. The USB serial number appears on the page and in the log |
+| Privacy and security | Anybody on the RB-01 network can replace the firmware of a device (owner's decision), as they can update RB-01 today. No password, no signature. Nothing leaves the aircraft. The USB serial number appears on the page and in the log |
 | Manuals | RB-01 (maintenance: software update), RB-02 family and RB-11 (update, the two modes, the check before flight). Drafts in `roastbeef/docs/update-remote-devices.md` |
 | Certification records | `roastbeef`: new `RB-HLR-FWU` requirements and one FHA row |
 
@@ -106,13 +106,13 @@ Example: `RB-02-TOUCH-30hz-GPS-2.8-20MHz-175-20270115.tgz` is a match for a devi
 | RBP-010-12 | test | Go: name missing, a port that is not USB |
 | RBP-010-14 | test | Go: empty, 16 MB, one byte more, a file name with `../` |
 | RBP-010-16 | test | Go: in MANUAL a ZIP, another image and an older version are accepted. Display test: the warnings are there |
-| RBP-010-18 | test | Go: refused without the confirmation, and when another device is on the port. Display test of the dialog |
+| RBP-010-18 | test | Go: refused without the confirmation, and when another device is on the port; a match on offer starts nothing. Display test of the dialog, in both modes |
 | RBP-010-22 | test | Go: each opener, by each name of the port, at the moment of the check |
 | RBP-010-24 | test | Go: a second process keeps the port; the update program is never started |
 | RBP-010-26 | test | Go: another port goes on receiving during an update |
 | RBP-010-28 | test | Go: the program receives the same bytes and the right addresses. Display test: the warning |
-| RBP-010-30 | test | Go: settings inside the file, behind its end, and a file without a partition table, in both modes. Then on the bench: settings read before and after, RB-02 and RB-11 |
-| RBP-010-32 | test | Go: error code; device back, not back, another serial number |
+| RBP-010-30 | test | Go: settings inside the file, behind its end, and a file without a partition table. Display test: the warning, in both modes. Then on the bench: settings read before and after, RB-02 and RB-11 |
+| RBP-010-32 | test | Go: error code; right hello at 29 s and 31 s; back without a hello, with another image, with the old version; an uploaded file; not back; another serial number |
 | RBP-010-34 | test | Go: a silent program, with a shorter limit |
 | RBP-010-36 | test | Go: failure, then success with the same file, on the same and on another port number. Then on the bench: cable pulled while writing |
 | RBP-010-38 | test | Go: after success, failure, silence and panic |
@@ -127,11 +127,8 @@ Example: `RB-02-TOUCH-30hz-GPS-2.8-20MHz-175-20270115.tgz` is a match for a devi
 | RBP-010-56 | test | Go: the same versions; `0.0.1` = 1, `9.9.9` = 999 |
 | RBP-010-58 | test | Go: names with `-` and `.` in the image name; RB-11 with and without `RB-11-`; a name without number or date |
 | RBP-010-60 | test | Go: same, lower and higher number; one letter different; another pixel clock; `-public`; empty field 18; no hello |
-| RBP-010-62 | test | Go: a new installation, a restart. Display test: the choice |
-| RBP-010-64 | test | Go: a match, then each reason of -60 for no match |
-| RBP-010-66 | test | Go: each condition alone; 119 s and 121 s; a movement in between; a flight, then 2 minutes still |
-| RBP-010-68 | test | Go: failure, then the same package offered again |
-| RBP-010-70 | test | Go: right hello at 29 s and 31 s; wrong image; old version; another serial number |
+| RBP-010-62 | test | Display test: the page opens in AUTO, also after MANUAL was used; MANUAL shows all packages |
+| RBP-010-72 | test | Go: two devices with different matches; each reason for none. Display test: the reason |
 
 ## Already there
 
@@ -144,7 +141,7 @@ Example: `RB-02-TOUCH-30hz-GPS-2.8-20MHz-175-20270115.tgz` is a match for a devi
 | `roastbeef/main/firmware.go` | an RB-11 package of RB-Cloud installed by hand: MD5, hold on the port, `esptool`. No match, no guard, no check that the device is back | built |
 
 ## Plan
-Steps 2, 3, 4, 7 and 8: one issue and one pull request each, in `roastbeef`, in this order. Steps 1 and 5: a report on the issue of this page. Details:
+Steps 2, 3, 4 and 7: one issue and one pull request each, in `roastbeef`, in this order. Steps 1 and 5: a report on the issue of this page. Details:
 [section 11 of the design](https://github.com/xiaprojects/roastbeef/blob/master/docs/tech-debt/usb-firmware-update.md#11-for-builders).
 
 | Step | Content | Requirements |
@@ -156,47 +153,39 @@ Steps 2, 3, 4, 7 and 8: one issue and one pull request each, in `roastbeef`, in 
 | 4 | the panel on the OTA page, and the text for the manuals | the screen side of -10 to -18, -28, -36, -42, -46, -48 |
 | 5 | bench test with the package built by GitHub | all |
 | 6 | the version check in the two build scripts, one pull request in each repository | -52, -54 |
-| 7 | version, package name and match, shown in MANUAL | -56 to -60 |
-| 8 | AUTO, after step 5 has passed for MANUAL and the open questions are answered | -62 to -70 |
+| 7 | version, package name and match; the two modes; the hello compared after the update | -32, -56 to -62, -72 |
 
 ## Accepted when
 - **built:** every test above passes.
 - **bench:** from a phone, an RB-02 and an RB-11 are updated and their data comes back. Their settings and
-  compass calibration are as before. AUTO updates one of each, and does nothing while a condition of -66 is missing. A cable pulled while
+  compass calibration are as before. AUTO offers each only its own package. A cable pulled while
   writing is repaired by running the update again, without the button of the device. The other instruments work all the time.
 - **flown:** a normal flight after an update, with no change in the behaviour of the serial ports.
 
 ## Not included
 Each needs its own requirement. The ideas are in section 10 of the design.
-- In MANUAL: a check of the file, or a refusal while the aircraft is moving.
+- A check of the content of the file. A refusal while the aircraft is moving.
+- An update that RB-01 starts by itself.
 - Two partitions with rollback, signed images, updates over Wi-Fi.
 - Devices that are connected but not named in the settings.
 - Fixed names for the USB ports.
 
 ## Decided by the owner, 2026-12-25 and 26
 1. The device is chosen from those in the settings, and the user uploads the file.
-2. The file and its compatibility are not checked in this version. *Since 2026-12-30 in MANUAL only.*
+2. The file and its compatibility are not checked in this version. *Since 2026-12-30 AUTO offers only what matches by name and number.*
 3. Anybody on the RB-01 network may start an update.
 4. `esptool` comes with the RB-01 images and is updated at every release.
 5. A device with a broken firmware is updated again without its button, by starting `esptool` again.
-6. No refusal while the aircraft is moving, in this version: roadmap. *Since 2026-12-30 in MANUAL only.*
+6. No refusal while the aircraft is moving, in this version: roadmap.
 7. ~~The settings of the device are not kept: the file is written whole.~~ *Replaced on 2026-12-30 by 12.*
 
 ## Decided by the owner, 2026-12-30
-8. Version number and package name as in -56 and -58. A release with a part above 9 is not built. A version without a number is never
-   installed automatically.
+8. Version number and package name as in -56 and -58. A release with a part above 9 is not built. A version without a number
+   never matches.
 9. A match is the same image name, compared whole, and a higher number.
-10. MANUAL is the default, and there the user can install any package after a warning. AUTO installs matches only.
-11. AUTO works only with a GPS fix, 2 minutes without movement and no flight since power-on. One attempt, no automatic retry.
+10. *Withdrawn the same day, replaced by 13.*
+11. *Withdrawn the same day: it was only for updates without a user.*
 12. An update keeps the settings and the compass calibration of the device.
-
-## Open questions
-Before State becomes `ready`:
-
-1. **Waiting before take-off.** An aircraft that stands still for 2 minutes with the engine running, before the first flight, meets -66, and an
-   instrument goes off. Proposal: only in the first minutes after power-on, or also with the engine stopped when RB-01 knows it.
-2. **What is "movement", and what is "a flight"?** Proposal: ground speed above 5 kt, the limit RB-01 uses today for other functions. "A flight" has no proposal yet.
-3. **An RB-01 that restarts in flight** has seen no flight. The 2 minutes without movement protect an aeroplane, but not a helicopter in hover.
-4. **"One attempt" after a restart of RB-01:** proposal: the failed package stays blocked for that device until the user installs it or a
-   newer one is offered.
-5. **A new firmware that moves the settings to another place** (another `partitions.csv`): proposal: never in AUTO.
+13. AUTO means that RB-01 finds the firmware that fits, not that it installs it. AUTO is shown first. MANUAL is a button, and there the user can
+    install any package after a warning. Every update is asked for and confirmed by the user, also a second attempt.
+14. When RB-01 cannot tell where the settings of the device are, the confirmation says that they can be erased.
