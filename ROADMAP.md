@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-12-28. The order is a proposal until the maintainer confirms it. States are defined in
+Updated 2026-12-30. The order is a proposal until the maintainer confirms it. States are defined in
 [AGENTS.md](AGENTS.md). "Ready" means an agent or a builder can pick it now.
 
 ## Pick one
@@ -19,6 +19,7 @@ Updated 2026-12-28. The order is a proposal until the maintainer confirms it. St
 | [RBP-010](requirements/RBP-010-usb-firmware-update.md) | Update the firmware of the RB-02 family and RB-11 from RB-01, over USB: RB-01 finds the package that fits, the user installs it | roastbeef, rb-esp, rb-remote-sensor | planned | **yes**: [the plan](requirements/RBP-010-usb-firmware-update.md#plan), in its order. Safety impact |
 | [RBP-015](requirements/RBP-015-display-navigation.md) | A knob with buttons, then an RB-12, move the pages of a display | rb-remote-sensor, roastbeef, rb-esp | planned | **yes**: [steps 1 to 3](docs/display-control/README.md), step 1 first. Before RBP-012 and RBP-013. Safety impact |
 | [RBP-016](requirements/RBP-016-rb12-autopilot-radio.md) | RB-12 stops the autopilot guidance, goes home, swaps the radio channels, and shows both | roastbeef, rb-esp | planned | [steps 4 and 5](docs/display-control/README.md), after RBP-015. Needs the owner's agreement before the code. Safety impact |
+| [RBP-017](requirements/RBP-017-projected-paths.md) | 2D map and radar: projected paths of the own aircraft, curved in a turn, and of the traffic | roastbeef, rb-esp | planned | **step 1 is next in the queue**: own curved path on the RB-01 map, after the owner's answers to two questions. Safety impact |
 | [RBP-011](requirements/RBP-011-remote-displays.md) | Open pages and panels of another display from a tablet | roastbeef | planned | when confirmed: [two small packages](docs/cockpit-controls/README.md). Safety impact |
 | [RBP-012](requirements/RBP-012-control-node.md) | Real knobs and keys for RB-01, over USB | rb-remote-sensor, roastbeef | planned | when confirmed: [packages](docs/cockpit-controls/README.md). Safety impact |
 | [RBP-013](requirements/RBP-013-rb12.md) | RB-12: a small display that controls RB-01 and shows its state | rb-esp, roastbeef | planned | when confirmed: [packages](docs/cockpit-controls/README.md). Safety impact |
