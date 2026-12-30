@@ -211,7 +211,7 @@ tell them apart. Nothing blinks. No sound.
 ## Impact
 | Impact | Answer |
 |---|---|
-| Safety | **Yes.** A missing colour can be read as "no danger", a false one draws the eyes away or starts a needless manoeuvre. Mitigations: "NO TFC ALERT" when the check cannot work (-50, -78), missing data is never "no risk" (-22, -24), old data loses its colour (-48), shape and colour, off until the nuisance check (-32), the text in the manual. Not mitigated: a target that is not received, or that turns. Related rows of the RB-01 hazard assessment: FHA-TRF-1, -2, -3. Two new rows are needed, a missing and a false colour; the class is for the owner |
+| Safety | **Yes.** A missing colour can be read as "no danger", a false one draws the eyes away or starts a needless manoeuvre. Mitigations: "NO TFC ALERT" when the check cannot work (-50, -78), missing data is never "no risk" (-22, -24), old data loses its colour (-48), shape and colour, off until the nuisance check (-32), the text in the manual. Not mitigated: a target that is not received, or that turns. Related rows of the RB-01 hazard assessment: FHA-TRF-1, -2, -3. Two new rows are needed, a missing and a false colour, both Major |
 | Pilot | Two colours with a frame, two texts, one setting. Less to work out in the head; possibly too much colour in the circuit |
 | Shared data | RB-01: two fields in each message of `/traffic` and `/radar`, one in `/situation`, one setting. Old displays ignore them; a new page with an old daemon shows no colour and no text. Flight log: new columns. `$PFLAA`, `$PFLAU`, GDL90: **no change**. RB-02: fields inside the firmware |
 | Privacy and security | None. Nothing leaves the aircraft |
@@ -264,7 +264,7 @@ One issue and one pull request for each step. Each can be merged alone, because 
 | 6 | **RB-02 family** | The check in C, and the setting | -70, -72, fields of -64 | M | nothing; best after 2 | [rb-esp #194](https://github.com/xiaprojects/rb-esp/issues/194) |
 | 7 | **RB-05, RB-07** | GPS map: colours and texts | -64, -74, -78 | M | 6 and [rb-esp #183](https://github.com/xiaprojects/rb-esp/issues/183) | [rb-esp #195](https://github.com/xiaprojects/rb-esp/issues/195) |
 | 8 | **RB-05, RB-07** | Radar page: own symbol, diamond, colours, text | -62, -64, -76, -78 | M | 6 | in the closed module, **by the maintainer** |
-| 9 | all | The setting becomes `flarm` or `tcas` by default | -32, -72 changed | S | 2, 3, 4, a flight, and the owner's yes | later |
+| 9 | all | The setting becomes `tcas` by default | -32, -72 changed | S | 2, 3, 4, a flight, and the owner's yes | later |
 
 Steps 1 and 5 can start on the same day. Steps 3 and 4 can be written at the same time with made-up levels: the display tests need no daemon.
 
@@ -298,11 +298,10 @@ track and speed: it gets the diamond, the ring and "NO TFC ALERT", no colours. A
 
 ## Decided by the owner, 2026-12-30
 1. The timing can be set, with the times of FLARM or of TCAS.
+2. The default is `tcas`, from step 9: after the report of step 2 and a flight. Until then `off`.
+3. The distances to start with: red 0.5 NM and 400 ft, amber 1.0 NM and 850 ft. The report of step 2 can change them.
+4. A missing and a false colour are Major in the hazard assessment, as FHA-TRF-2.
+5. The differences from FLARM and TCAS in [Why these numbers](#why-these-numbers) are accepted.
 
 ## Open questions
-The draft has an answer for each. Question 1 before step 1, the others after the report of step 2.
-
-1. The distances: red 0.5 NM and 400 ft, amber 1.0 NM and 850 ft? *Draft: yes, to be corrected with the report.*
-2. After the report and a flight: which timing is the default, `flarm` or `tcas`? Until then `off`. *Draft: `flarm`, the shorter one, for fewer colours
-   in the circuit.*
-3. The class of a missing and of a false colour in the hazard assessment. *Draft: Major, as FHA-TRF-2.*
+None. If the report of step 2 shows that the distances are wrong, the owner decides again.
