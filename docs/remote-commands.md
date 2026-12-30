@@ -63,7 +63,8 @@ There is no session and no login. Either side can restart at any time, and the n
 | 17 | chip: `esp32s3`, `esp32p4`, `esp32c3` | new | new | empty |
 | 18 | image name: [which firmware file](#the-image-name) this is | new | new | empty |
 
-- **Software version** is text to show. Never compare it: a build without a tag has a date there.
+- **Software version** is text to show. Never compare it: a build without a tag has a date there. The one exception, planned, is the firmware
+  update of [RBP-010](../requirements/RBP-010-usb-firmware-update.md), and only for a version of exactly `N.N.N`, each part 0 to 9.
 - **Protocol version** is a whole number, now 1. A device with version N obeys every command of its groups marked N or
   lower in the table below.
 - **Groups** are needed because the product alone does not tell: only some RB-02 builds have a compass, and an RB-11 is
