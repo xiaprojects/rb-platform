@@ -12,7 +12,7 @@ What a builder asked for, and what the code does today (read on 2026-12-30, not 
 |---|---|---|---|---|---|
 | 1 | Own symbol: an aircraft along the GPS track | yes, but also shown without a track (-10) | **done**, a ring without a track | aircraft, turned by the gyro and not by the GPS, or always north (-62) | a blue dot (-60) |
 | 2 | Targets point along their track | **done**, a diamond without a track | **done**, the same | yes, but a missing track points north (-64) | no traffic yet: RBP-017-54 |
-| 3 | Collision check for the next N minutes | missing | missing | missing | missing |
+| 3 | Collision check for a time ahead that can be set | missing | missing | missing | missing |
 | 4 | Risk: red | missing: all white | missing: colour of the receiver | missing: all black | missing |
 | 5 | Larger cone: amber | missing | missing | missing | missing |
 
@@ -35,20 +35,34 @@ miles wide far away and would miss a target close by.
 **The altitude.** The same with the height: the target must also be within `H` feet of us **at the same moment**. A target that crosses our path
 1000 ft above is no risk, unless it is coming down.
 
-| Level | Colour | Will come closer than | and at the same moment within | in the next |
+| Level | Colour | Will come closer than | and at the same moment within | in the next, with FLARM times |
 |---|---|---|---|---|
-| 3 | **red** | 0.5 NM | 400 ft | N minutes |
-| 2 | **amber** | 1.0 NM | 850 ft | N minutes |
+| 3 | **red** | 0.5 NM | 400 ft | 15 s |
+| 2 | **amber** | 1.0 NM | 850 ft | 20 s |
 | 1 | as today | none of the two | | |
 | 0 | as today | not checked: data is missing | | |
 
-`N` is a setting. These numbers are a proposal: see [Why these numbers](#why-these-numbers).
+**The time is a setting:**
+
+| Setting | Amber | Red |
+|---|---|---|
+| `off` | no check | |
+| `flarm` | 20 s | 15 s |
+| `tcas`, own altitude below 1000 ft | 20 s | 15 s |
+| 1000 to 2350 ft | 25 s | 15 s |
+| 2350 to 5000 ft | 30 s | 20 s |
+| 5000 to 10 000 ft | 40 s | 25 s |
+| 10 000 to 20 000 ft | 45 s | 30 s |
+| 20 000 ft and above | 48 s | 35 s |
+| `own` | 5 to 300 s, 60 if not set | the same, 30 if not set |
+
+`own` is the "N minutes" of the first request. The sources are in [Why these numbers](#why-these-numbers).
 
 > The colours help the pilot to look in the right place. They are no instruction to manoeuvre, and a target without a colour is not proved safe: it
 > may turn, or not be received at all. The pilot looks outside.
 
 ## Requirements
-"Checked" means: gone through the [calculation](#calculation). "N" is the setting of -32 (RB-01) or -72 (RB-02).
+"Checked" means: gone through the [calculation](#calculation). "The times" are the amber and the red time of the table above.
 
 **RB-01, own symbol**
 
@@ -68,8 +82,10 @@ miles wide far away and would miss a target close by.
   a target that can no longer be checked shall get level 0 at once.
 - RBP-019-30: `roastbeef` shall send the level and the seconds until the limits are reached with each target on `/traffic` and `/radar`, within 1 s of a
   change of level, and on `/situation` whether the check works, cannot work, or is switched off.
-- RBP-019-32: `roastbeef` shall read N from the setting `Traffic_Conflict_Minutes`, a whole number from 0 to 5; 0 switches the check off; it shall
-  be 0 when missing, and any other value shall be refused and logged.
+- RBP-019-32: `roastbeef` shall take the times from the setting `Traffic_Conflict_Timing`, one of `off`, `flarm`, `tcas` and `own`; missing shall mean
+  `off`, and any other value shall be refused and logged.
+- RBP-019-33: `roastbeef` shall take the times of `own` from `Traffic_Conflict_AmberSeconds` and `Traffic_Conflict_RedSeconds`, whole numbers from 5 to
+  300, refuse and log any other value, and use the amber time for red when the red one is longer.
 - RBP-019-34: `roastbeef` shall not change its GDL90, FLARM and X-Plane outputs, and shall make no sound, because of a level.
 - RBP-019-36: `roastbeef` shall write level and seconds of each target to the flight log.
 
@@ -92,18 +108,18 @@ miles wide far away and would miss a target close by.
 - RBP-019-62: `rb-esp` shall turn the own aircraft on the radar page to the GPS track, and draw it as a ring when the image has none.
 - RBP-019-64: `rb-esp` shall draw a target whose track was not received as a diamond, not as an aircraft to the north.
 - RBP-019-70: `rb-esp` shall check the targets by the rules of -20 to -28, in images that have both traffic and GPS.
-- RBP-019-72: `rb-esp` shall keep N in the settings of the device, with the values of -32 and 0 on a device that never stored it, and let the pilot
-  change it on the device.
+- RBP-019-72: `rb-esp` shall keep the timing and the two times of `own` in the settings of the device, with the values of -32 and -33 and `off` on a
+  device that never stored them, and let the pilot change them on the device.
 - RBP-019-74: `rb-esp` shall show the levels on the GPS map as in -40, -42, -46 and -48.
 - RBP-019-76: `rb-esp` shall show the levels on the radar page as in -40, -44 and -48.
-- RBP-019-78: `rb-esp` shall show "NO TFC ALERT" on both pages while N is not 0 and the check cannot work, always in an image without GPS.
+- RBP-019-78: `rb-esp` shall show "NO TFC ALERT" on both pages while the timing is not `off` and the check cannot work, always in an image without GPS.
 
 ## Calculation
-**[reference.py](../docs/rbp-019/reference.py) is the calculation, in four short functions, and [cases.csv](../docs/rbp-019/cases.csv) has 28 encounters with their results.**
+**[reference.py](../docs/rbp-019/reference.py) is the calculation, in four short functions, and [cases.csv](../docs/rbp-019/cases.csv) has 35 encounters with their results.**
 Go and C are tested against the same file: same level, seconds within 0.2. The reference was compared with a simulation in steps of 0.02 s on 1500
 random encounters: no difference.
 
-For each target, with `T = 60·N` seconds:
+For each target, with `T` the red or the amber time in seconds:
 
 1. **Where it is:** `east`, `north` in NM and `dz` in feet, target minus own. On RB-01 from `common.DistRect()`; on RB-02 `$PFLAA` brings it.
 2. **How it moves, seen from us**, in NM/s, from ground speed in knots and true track:
@@ -114,7 +130,9 @@ For each target, with `T = 60·N` seconds:
 4. **When it is within the height:** from and to of `|dz + w·t| < H`, the same way. If `w` is below 1 ft/min: always or never.
 5. **Both at once, between now and `T`:** `start` = the latest of 0 and the two "from", `end` = the earliest of `T` and the two "to". `start < end` means yes,
    and `start` is the seconds of -30.
-6. First with the red limits, then with the amber ones. The first yes is the level.
+6. First with the red limits and the red time, then with the amber ones. The first yes is the level.
+
+If the height is not known, the amber time is used with the small circle.
 
 A climb rate that is not known counts as 0. A target at 0 kt needs no track: a balloon ahead is red.
 
@@ -128,7 +146,8 @@ So that steps can be built at the same time. Do not change one alone: ask in #23
 | `Conflict_Level` | int | 0 not checked, 1 no risk, 2 amber, 3 red |
 | `Conflict_Seconds` | float | seconds until the limits of that level are reached, 0 = inside now, −1 = none |
 
-`/situation` (`SituationData`): `Traffic_Conflict_State`, int: 0 switched off, 1 cannot work, 2 works. Setting: `Traffic_Conflict_Minutes`. A page treats a
+`/situation` (`SituationData`): `Traffic_Conflict_State`, int: 0 switched off, 1 cannot work, 2 works. Settings: `Traffic_Conflict_Timing`, text; `Traffic_Conflict_AmberSeconds` and
+`Traffic_Conflict_RedSeconds`, int. A page treats a
 missing field as 0.
 
 **RB-02 family**, C, in the new files `main/RB/RB_Conflict.h` and `.c`:
@@ -140,7 +159,10 @@ typedef struct {
     bool has_dz, has_trk, has_kt, has_fpm;
 } RB_ConflictTarget;
 /* 0..3 as on RB-01. *enters_s: seconds, or -1 */
-uint8_t RB_Conflict_Check(const RB_ConflictOwn *own, const RB_ConflictTarget *target, uint16_t seconds, float *enters_s);
+uint8_t RB_Conflict_Check(const RB_ConflictOwn *own, const RB_ConflictTarget *target, 
+                          uint16_t amber_s, uint16_t red_s, float *enters_s);
+/* The two times of a setting: 0 off, 1 flarm, 2 tcas, 3 own. false = off */
+bool RB_Conflict_Timing(uint8_t timing, float altitude_ft, uint16_t own_amber_s, uint16_t own_red_s, uint16_t *amber_s, uint16_t *red_s);
 ```
 
 In `FlarmObstacle` (`RB05_FlarmParser.h`), added at the end: `int16_t climb` in 0.1 m/s, `uint8_t has` with one bit each for vertical, track, speed and climb received, and
@@ -156,9 +178,17 @@ In `FlarmObstacle` (`RB05_FlarmParser.h`), added at the end: `int16_t climb` in 
 
 - **0.5 and 1.0 NM** are those RB-01 already uses, a little more than TCAS in this altitude: ADS-B positions reach us up to 2 s late.
 - **850 ft and 400 ft, not 1000 and 500:** aircraft that keep the usual 1000 or 500 ft would otherwise be amber or red at every small error of altitude.
-- **N = 1 minute** is **longer** than all of the above. It was asked as minutes, and it is the time of the projected paths. The price is more colours near an
-  airfield. NASA writes that large limits "may cause excessive false alerts" there. So the check starts switched off (-32), and is measured first
-  ([step 2](#plan)).
+- **The times are those of FLARM or TCAS**, as the owner decided. FLARM: its level 1 begins at 20 s and is amber, its levels 2 and 3 begin at 15 s and are red.
+  TCAS: the caution times are amber, the warning times red.
+- **What is not the same.** Only the times are taken over, not the method. FLARM and TCAS count to the closest point; here the seconds end at the edge of
+  the circle, so a colour comes a little **earlier**: about 8 s for two aircraft at 120 kt head-on and the red circle. The distances and heights stay
+  those of the table. It must not be called a FLARM or a TCAS function on any page or in any manual.
+- **TCAS below 1000 ft gives no warning,** because it could not order a descent there. Here red gives no order, and NASA counts many collisions near
+  airfields at low height: red stays at 15 s.
+- **Altitude instead of height.** TCAS uses the height over the ground in its first two bands. RB-02 does not know it, so both products use the own altitude. Over high ground the
+  colour comes earlier than in TCAS, never later.
+- **`own` can be longer** than all of the above. The price is more colours near an airfield. NASA writes that large limits "may cause excessive false alerts"
+  there. So the check starts switched off (-32), and is measured first ([step 2](#plan)).
 - **Red and amber**: [14 CFR 25.1322](https://www.law.cornell.edu/cfr/text/14/25.1322) keeps red for "immediate" awareness and response, and amber for awareness now and response
   after. It is written for large aircraft and used here as good practice. It also asks to "minimize the effects of false and nuisance alerts".
 - **Square and circle**: the TCAS booklet uses "both color and shape": amber circle, red square, and the target at the edge when it is out of range.
@@ -198,7 +228,8 @@ tell them apart. Nothing blinks. No sound.
 | RBP-019-26 | test | Go: fix lost, no altitude, 29 / 32 / 35 kt both ways |
 | RBP-019-28 | test | Go: one check high among low ones changes nothing; two do; lowered after 5 s, not after 4; no longer checked: 0 at once |
 | RBP-019-30 | test | Go: the JSON of the three sockets; a new level without a new report is sent |
-| RBP-019-32 | test | Go: missing, 0, 1, 5, 6, −1, 1.5, a text, in the file and in `/setSettings` |
+| RBP-019-32 | test | Go: missing, each of the four, another text, a number, in the file and in `/setSettings`; the times at each limit of the altitude table, 1 ft below and at it |
+| RBP-019-33 | test | Go: missing, 4, 5, 300, 301, 7.5, a text; red longer than amber |
 | RBP-019-34 | test | Go: the same traffic with the check on and off gives the same bytes on every output, and no alert |
 | RBP-019-36 | test | Go: the columns exist and hold the values |
 | RBP-019-40 | test | Display test on both pages: colour in the pixels, shape, order, angle of the symbol |
@@ -211,17 +242,17 @@ tell them apart. Nothing blinks. No sound.
 | RBP-019-62 | test | Host test, run where the closed module is available: GitHub does not have it |
 | RBP-019-64 | test | Host test: empty track, track 0. The radar as -62 |
 | RBP-019-70 | test | Host test: every line of `cases.csv`, and the cases of -20 to -28 |
-| RBP-019-72 | test | Host test: limits, default, kept after power-off |
+| RBP-019-72 | test | Host test: as -32 and -33, kept after power-off |
 | RBP-019-74 | test | Host test: colour, shape, age. Screenshot of the simulator |
 | RBP-019-76 | test | As -62 |
 | RBP-019-78 | test | Host test: with and without GPS. The radar as -62 |
 
 **The nuisance check (step 2), before anybody switches it on.** Replay recorded flights of the owner, at least five with circuits among them, and report for each
-flight hour: how many targets became amber and red, for how long, in the circuit and in cruise; the same with N = 1 minute and with red only
-in the last 30 s; and every pass closer than 0.5 NM and 400 ft that had **no** colour before. Only the numbers are published: no logs, no places.
+flight hour: how many targets became amber and red, for how long, in the circuit and in cruise; the same with `flarm`, with `tcas`, and
+with `own` at 60 and 30 s; and every pass closer than 0.5 NM and 400 ft that had **no** colour before. Only the numbers are published: no logs, no places.
 
 ## Plan
-One issue and one pull request for each step. Each can be merged alone, because the setting is 0.
+One issue and one pull request for each step. Each can be merged alone, because the setting is `off`.
 
 | Step | Product | Content | Requirements | Size | Needs | Issue |
 |---|---|---|---|---|---|---|
@@ -233,7 +264,7 @@ One issue and one pull request for each step. Each can be merged alone, because 
 | 6 | **RB-02 family** | The check in C, and the setting | -70, -72, fields of -64 | M | nothing; best after 2 | [rb-esp #194](https://github.com/xiaprojects/rb-esp/issues/194) |
 | 7 | **RB-05, RB-07** | GPS map: colours and texts | -64, -74, -78 | M | 6 and [rb-esp #183](https://github.com/xiaprojects/rb-esp/issues/183) | [rb-esp #195](https://github.com/xiaprojects/rb-esp/issues/195) |
 | 8 | **RB-05, RB-07** | Radar page: own symbol, diamond, colours, text | -62, -64, -76, -78 | M | 6 | in the closed module, **by the maintainer** |
-| 9 | all | The setting becomes 1 by default | -32, -72 changed | S | 2, 3, 4, a flight, and the owner's yes | later |
+| 9 | all | The setting becomes `flarm` or `tcas` by default | -32, -72 changed | S | 2, 3, 4, a flight, and the owner's yes | later |
 
 Steps 1 and 5 can start on the same day. Steps 3 and 4 can be written at the same time with made-up levels: the display tests need no daemon.
 
@@ -265,10 +296,13 @@ track and speed: it gets the diamond, the ring and "NO TFC ALERT", no colours. A
 - The alarm levels sent to other apps, and the alarm of a FLARM device. RB-01 and RB-02 do not read the latter today.
 - The 3D synthetic view and the traffic list.
 
+## Decided by the owner, 2026-12-30
+1. The timing can be set, with the times of FLARM or of TCAS.
+
 ## Open questions
 The draft has an answer for each. Question 1 before step 1, the others after the report of step 2.
 
-1. The limits: red 0.5 NM and 400 ft, amber 1.0 NM and 850 ft? *Draft: yes, to be corrected with the report.*
-2. The same N for red and amber, as asked, or red only in the last 30 s, nearer to what TCAS and FLARM do? *Draft: the same N; the report shows both.*
-3. Switched off until the report and a flight, then 1 minute by default? *Draft: yes.*
-4. The class of a missing and of a false colour in the hazard assessment. *Draft: Major, as FHA-TRF-2.*
+1. The distances: red 0.5 NM and 400 ft, amber 1.0 NM and 850 ft? *Draft: yes, to be corrected with the report.*
+2. After the report and a flight: which timing is the default, `flarm` or `tcas`? Until then `off`. *Draft: `flarm`, the shorter one, for fewer colours
+   in the circuit.*
+3. The class of a missing and of a false colour in the hazard assessment. *Draft: Major, as FHA-TRF-2.*
