@@ -20,7 +20,8 @@ everything. In both, the user clicks install and confirms: RB-01 never starts an
 - RBP-010-12: `roastbeef` shall show a port that is not connected, or has no USB device behind it, as not updatable, with the reason.
 - RBP-010-14: `roastbeef` shall accept one uploaded file, refuse an empty one, stop receiving above 16 MB, and show the name, the size
   and the SHA-256.
-- RBP-010-16: `roastbeef` shall, in MANUAL, not refuse a file or a package because of its content, name or version, and shall say before the
+- RBP-010-16: `roastbeef` shall, in MANUAL, not refuse a file or a package because of its content, name or version, except for its signature as
+  [RBP-018](RBP-018-signed-software.md) says (-32, -34, from its step 6), and shall say before the
   start that it does not check that it is right for the device, or that it is not a match (-60).
 - RBP-010-18: `roastbeef` shall start an update only after the user has asked for it and accepted a confirmation that names the port, the USB
   serial number and the file, and says if the device is the source of attitude, air data or heading in use.
@@ -190,3 +191,4 @@ Each needs its own requirement. The ideas are in section 10 of the design.
     install any package after a warning. Every update is asked for and confirmed by the user, also a second attempt.
 14. When RB-01 cannot tell where the settings of the device are, the confirmation says that they can be erased.
 15. The result of an update is success, "written, not confirmed" or a failure, as in -32.
+16. A file with a wrong signature is refused in MANUAL too, with RBP-018. It changes -16 and 2.
