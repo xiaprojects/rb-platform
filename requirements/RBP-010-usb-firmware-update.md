@@ -1,6 +1,6 @@
 # RBP-010: Update the firmware of the RB-02 family and RB-11 from RB-01, over USB
 
-State: draft · Repositories: `roastbeef`, `rb-esp`, `rb-remote-sensor` · Issue: to be opened · Owner: xiaprojects
+State: ready · Repositories: `roastbeef`, `rb-esp`, `rb-remote-sensor` · Issue: to be opened · Owner: xiaprojects
 
 ## Problem
 To update an RB-02 or an RB-11, the builder takes the USB cable off RB-01, connects a laptop, installs a flashing tool and
@@ -189,3 +189,4 @@ Each needs its own requirement. The ideas are in section 10 of the design.
 13. AUTO means that RB-01 finds the firmware that fits, not that it installs it. AUTO is shown first. MANUAL is a button, and there the user can
     install any package after a warning. Every update is asked for and confirmed by the user, also a second attempt.
 14. When RB-01 cannot tell where the settings of the device are, the confirmation says that they can be erased.
+15. The result of an update is success, "written, not confirmed" or a failure, as in -32.
