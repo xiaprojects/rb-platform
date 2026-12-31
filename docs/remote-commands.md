@@ -175,7 +175,7 @@ column is the intention.
 | CALDATA | `CALIBRATION` | none | Reads the calibration: two `$RBDIA` lines | 11S | built | no |
 | CALDATA | `MAG`, `AXIS` | `CALIBRATION=` and numbers with `;` | Writes back what was read | 11S | built | **yes** |
 | ENGINE | `EMSBAR` | `CHT` or `EGT`, and 5 temperatures, [below](#the-engine-colour-bars-emsbar) | Scale and colours of the engine bars | 04 | P1 | **yes** |
-| GAUGES | `EMSNUM` | `OILT` `OILP` `RPM` `MAP` or `VOLT`, and 4 limits, [below](#the-engine-numbers-emsnum) | Colours of an engine number | 04, **prepared** | P1 | **yes** |
+| GAUGES | `EMSNUM` | `OILT` `OILP` `RPM` `MAP` or `VOLT`, and 4 limits, [below](#the-engine-numbers-emsnum) | Colours of an engine number | 04 | P1 | **yes** |
 | ENGINE | `TCCAL` | probe, scale, offset | Correction of one temperature probe | 11E | built | **yes** |
 | SYSTEM | `RESET` | `ALL`, serial number | A. Clears the settings | 02 04 05 09 11S 11E | P2 | **yes**, serial typed |
 | SYSTEM | `OFF` | serial number | A. Off until the next power cycle | 02 04 05 09 | P3 | **yes**, serial typed |
@@ -239,9 +239,11 @@ The [sources](#sources) are below.
 
 ### The engine numbers, `EMSNUM`
 
-**Prepared, not in use.** The RB-04 shows oil temperature, manifold pressure and RPM as white numbers, and does not show oil pressure or voltage. The
-command is fixed now, so that RB-01, the parser and the display can be built apart. An RB-04 announces the group GAUGES (`4000`) only when its screen
-has the colours. Until then RB-01 does not offer the command, and an RB-04 that gets it is silent.
+**Built** in `rb-esp` after 1.7.4, not yet run on a device. An RB-04 announces the group GAUGES (`4000`) only when its screen has the colours. Until then
+RB-01 does not offer the command, and an RB-04 that gets it is silent.
+
+The screen always shows RPM and manifold pressure. The pilot changes the other two with the N and S zones, or with the knob: N oil temperature or oil
+pressure, S outside temperature or voltage. The choice is stored. **A gauge that is not on the screen can be red and the display does not say so.**
 
 `EMSNUM,<gauge>,<low red>,<low yellow>,<high yellow>,<high red>`. One line for each gauge.
 
@@ -267,7 +269,7 @@ A value **at** a limit is still inside it, as with `EMSBAR`.
 - **No limit on a side:** the end of the range. `RPM,0,0,2700,2700` has no low limit.
 - **All four at the ends of the range: no colours.** The number is white, as if never set. This is how to clear a gauge.
 - **No reading, no colour.** An empty field, or a source that stopped, is never green, yellow or red.
-- The pilot will choose which gauges are on the screen. **The limits of a gauge are stored also while it is not selected**, and are there when it is.
+- **The limits of a gauge are stored also while it is not selected**, and are there when it is.
 - A gauge that this software cannot show at all: confirmed, then `$RBDIA,1,<gauge>,not shown`. Nothing is stored.
 - Stored, and in effect at once. The colours give no alert.
 
