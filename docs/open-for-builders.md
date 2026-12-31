@@ -81,6 +81,7 @@ Do not build these yet. If you want one, say so on the issue or open one: intere
 | What | Waits for |
 |---|---|
 | RBP-012, RBP-013, RBP-016: real knobs and keys, and RB-12, a small control display | the test of the first knob (RBP-015) and the owner's yes. [Packages](cockpit-controls/README.md) |
+| Apple Watch and Android watch, bundled with the phone apps of RBP-014 | the first version of the phone app, and the owner's answers. [Plan](cockpit-controls/watches.md) |
 | 10 GPS positions per second for RB-02 and RB-11 | the owner's yes and a unit with one more wire: [rb-esp #176](https://github.com/xiaprojects/rb-esp/issues/176), [rb-remote-sensor #8](https://github.com/xiaprojects/rb-remote-sensor/issues/8) |
 | A level circle in the compass calibration | a comparison on the bench: [#5](https://github.com/xiaprojects/rb-platform/issues/5) |
 | RBP-018 signed software, RBP-021 more remote commands | the bench tests of what is built |

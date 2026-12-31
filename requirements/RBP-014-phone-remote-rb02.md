@@ -77,6 +77,7 @@ rate of the instrument unchanged. **Flown:** a flight with a phone connected, wi
 - RB-02 with touch, RB-04, RB-05, RB-07, RB-09: later, one image at a time. RB-05 and RB-07 already use the radio in the other role.
 - Flight data on the phone, and firmware update over Bluetooth.
 - RB-01 over Bluetooth: the apps control its displays over Wi-Fi, [way A](../docs/cockpit-controls/README.md).
+- A watch: [plan of its own](../docs/cockpit-controls/watches.md), bundled with the two apps, after them.
 - A web page instead of an app: the browser of the iPhone has no Bluetooth for web pages.
 
 ## Decided by the owner, 2026-12-31
