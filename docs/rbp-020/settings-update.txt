@@ -1,0 +1,4 @@
+# Files of web/settings that an update of RB-01 replaces on the unit. One name for each line, a folder ends with /
+# Only data of the product: nothing that a pilot or builder can change, choose or load. RBP-020
+alertsMapping.json
+databases/
