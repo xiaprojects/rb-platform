@@ -14,6 +14,9 @@ A build that lacks one of the two files is red.
 This page uses `roastbeef` (package `stratux`, component `avionics`) as the example. It does not apply
 to ESP32 firmware, phone apps, web pages, boards or libraries.
 
+Planned for `roastbeef`: a third file, an update script that is uploaded to a unit and keeps its settings
+([RBP-020](../requirements/RBP-020-packages-on-every-push.md)).
+
 [Where each repository is today](#state-on-2026-12-24) is at the end: no repository does all of this yet.
 
 ## The two version numbers
