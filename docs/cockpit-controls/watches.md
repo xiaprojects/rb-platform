@@ -1,6 +1,6 @@
 # Plan: Apple Watch and Android watch, bundled with the phone apps
 
-State: **draft, 2026-12-31. A plan, no code.** It comes after the phone apps of [RBP-014](../../requirements/RBP-014-phone-remote-rb02.md), and is part of them: the watch app is
+State: **approved by the owner on 2026-12-31. A plan, no code yet.** It comes after the phone apps of [RBP-014](../../requirements/RBP-014-phone-remote-rb02.md), and is part of them: the watch app is
 in the package of the phone app and is installed with it. Repositories: `rb-avionics-remote-ios`, `rb-avionics-remote-android`.
 
 ## What it is for
@@ -44,7 +44,7 @@ With a watch it must stay connected with the phone locked: the Bluetooth backgro
 **Never on the watch:** the commands marked "Confirm" (mounting, calibrations, resets). They need a large screen and both eyes.
 
 ## Proposed requirements
-Numbers are given when the owner agrees to the start.
+Numbers are given at the start, after the first version of the phone app.
 
 - The app shall offer on the watch only commands that are not marked "Confirm".
 - The app shall send a command of the watch by the same code, checks and link as one of the phone.
@@ -83,8 +83,8 @@ Numbers are given when the owner agrees to the start.
 | Manuals | Both apps: a chapter, with what the watch is not |
 | Certification records | None in these repositories |
 
-## Questions for the owner
-| # | Question | Proposed |
+## Decided by the owner, 2026-12-31
+| # | Question | Answer |
 |---|---|---|
 | 1 | The watch works only with the phone in the cockpit. Accepted? | yes. A direct link to the RB-02 can come later, if somebody needs it |
 | 2 | The phone app stays connected when the phone is locked? | yes, with a visible sign. It uses more battery |
