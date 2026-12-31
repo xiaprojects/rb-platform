@@ -34,9 +34,9 @@ Who can tell whom what to do. For each line the page in the last column is the s
 
 | From | To | Way | Command | Does | State | Details |
 |---|---|---|---|---|---|---|
-| RB-01, or a PC | RB-02, -04, -05, -07, -09, -11 | USB | `$RBCMD` of RBP-008 | light, units, QNH, calibration, engine limits, … | RB-11 obeys: built. The others, and RB-01 as sender: planned | [remote commands](remote-commands.md#commands) |
-| every device | RB-01 | USB | `$RBDSP` | the hello: who I am, what I obey | built in part | [the hello](remote-commands.md#handshake) |
-| every device | RB-01 | USB | `$RBDIA` | confirmation, or the reason of a refusal | built in part | [remote commands](remote-commands.md) |
+| RB-01, or a PC | RB-02, -04, -05, -07, -09, -11 | USB | `$RBCMD` of RBP-008 | light, units, QNH, calibration, engine limits, … | built, bench test open. P2 and P3 of the RB-02 family: planned | [remote commands](remote-commands.md#commands) |
+| every device | RB-01 | USB | `$RBDSP` | the hello: who I am, what I obey | built, bench test open | [the hello](remote-commands.md#handshake) |
+| every device | RB-01 | USB | `$RBDIA` | confirmation, or the reason of a refusal | built, bench test open | [remote commands](remote-commands.md) |
 | phone, Android or iOS | RB-02 without touch | Bluetooth LE | `$RBCMD` of RBP-008 | the same set-up, from a phone | planned | [part H](cockpit-controls/interfaces.md#h-phone-to-rb-02-over-bluetooth-le) |
 | RB-12, knobs | RB-01 | USB | `ALTSEL`, `COMSBY`, `DSPPNL`, … | altitude bug, a new channel, panels | planned, after the five steps | [part C](cockpit-controls/interfaces.md#c-commands-with-a-value-rb-12) |
 

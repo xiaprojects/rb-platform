@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-12-30. The order is a proposal until the maintainer confirms it. States are defined in
+Updated 2026-12-31. The order is a proposal until the maintainer confirms it. States are defined in
 [AGENTS.md](AGENTS.md). "Ready" means an agent or a builder can pick it now.
 
 ## Pick one
@@ -14,7 +14,8 @@ Updated 2026-12-30. The order is a proposal until the maintainer confirms it. St
 | [RBP-005](requirements/RBP-005-night-dimming.md) | Dim the RB-01 display at night with one key, alerts at full brightness | roastbeef | planned | parked, not now |
 | [RBP-006](requirements/RBP-006-emc-live.md) | See interference live in a browser, over the local network | rb-emc-scanner | built | needs a bench test with a real receiver |
 | [RBP-007](requirements/RBP-007-emc-listen.md) | Listen to AM and FM with the EMC scanner | rb-emc-scanner | planned | after RBP-006 has run on the bench |
-| [RBP-008](requirements/RBP-008-remote-commands.md) | Set up RB-02, RB-04 and RB-11 from RB-01, and see their software version | rb-esp, rb-remote-sensor, roastbeef, rb-manuals | planned | **yes**: [fourteen packages](docs/rbp-008/README.md), most of them in parallel. Safety impact |
+| [RBP-008](requirements/RBP-008-remote-commands.md) | Set up RB-02, RB-04 and RB-11 from RB-01, and see their software version | rb-esp, rb-remote-sensor, roastbeef, rb-manuals | in progress: code built in all three, manual and bench test open | **yes**: [the bench test, WP12](docs/rbp-008/wp12-bench.md), with an RB-01, RB-02, RB-04 and RB-11, and [the manual, WP11](docs/rbp-008/wp11-manuals.md). Safety impact |
+| [RBP-021](requirements/RBP-021-remote-commands-p2.md) | More remote commands for the RB-02 family: compass swing and corrections, air data, timers, GPS port | rb-esp, roastbeef, rb-manuals | planned | not now: a draft with questions for the owner. After the bench test of RBP-008. Safety impact |
 | [RBP-009](requirements/RBP-009-remote-command-speed-check.md) | Speed check: no risky remote command while the aircraft moves | roastbeef | planned | after RBP-008; the owner decides when |
 | [RBP-010](requirements/RBP-010-usb-firmware-update.md) | Update the firmware of the RB-02 family and RB-11 from RB-01, over USB: RB-01 finds the package that fits, the user installs it | roastbeef, rb-esp, rb-remote-sensor | planned | **yes**: [the plan](requirements/RBP-010-usb-firmware-update.md#plan), in its order. Safety impact |
 | [RBP-015](requirements/RBP-015-display-navigation.md) | A knob with buttons, then an RB-12, move the pages of a display | rb-remote-sensor, roastbeef, rb-esp | planned | **yes**: [steps 1 to 3](docs/display-control/README.md), step 1 first. Before RBP-012 and RBP-013. Safety impact |

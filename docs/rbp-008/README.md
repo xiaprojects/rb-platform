@@ -1,7 +1,7 @@
 # RBP-008 for builders: remote commands
 
 RB-01 will show which RB devices are connected, with their software version, and set them up: calibrate the compass of an RB-02
-that has no touch screen, for example. It will also set the engine colours of an RB-04. The work is split into fourteen packages. Take one; you do not need to know the others.
+that has no touch screen, for example. It will also set the engine colours of an RB-04. The work was split into fifteen packages. The code of all of them is merged; the manual (WP11) and the bench test (WP12) are open.
 
 | Read | For |
 |---|---|
@@ -13,23 +13,27 @@ that has no touch screen, for example. It will also set the engine colours of an
 
 ## The packages
 
-| Package | Repository | Result | Language | Hardware | Size | Can start |
-|---|---|---|---|---|---|---|
-| [WP1](wp01-esp-hello.md) | `rb-esp` | RB-02 family says what it is | C | none | S | **now** |
-| [WP2](wp02-rs-hello.md) | `rb-remote-sensor` | RB-11 says what it is, and confirms rightly | C | none | S | **now** |
-| [WP3](wp03-esp-parser.md) | `rb-esp` | Reads a command line safely | C | none | M | **now** |
-| [WP4](wp04-esp-commands.md) | `rb-esp` | RB-02 family obeys the P1 commands | C, LVGL | a display helps | L | after WP1, WP3 and WP13 |
-| [WP5](wp05-rb01-hello.md) | `roastbeef` | RB-01 reads the hello and sends its own | Go | none | M | **now** |
-| [WP6](wp06-rb01-devices-page.md) | `roastbeef` | The settings show the devices | AngularJS | none | S | **now**, with made-up data |
-| [WP7](wp07-rb01-rules.md) | `roastbeef` | Decides whether a command may go | Go | none | M | **now** |
-| [WP8](wp08-rb01-sending.md) | `roastbeef` | Sends one command to one port, and logs it | Go | none | L | after WP7; WP5 for the last part |
-| [WP9](wp09-rb01-commands-page.md) | `roastbeef` | The page where the pilot sends commands | AngularJS | none | L | **now**, with made-up data |
-| [WP10](wp10-fake-device.md) | `roastbeef` | A pretend RB-02 and RB-11, for tests | Python | none | S | **now** |
-| [WP11](wp11-manuals.md) | `rb-manuals` | Text for pilots and installers | English | none | M | draft now, final after WP9 |
-| [WP12](wp12-bench.md) | none | The bench test, with a report | none | **RB-01, RB-02, RB-04, RB-11** | M | after WP1 to WP9 and WP13 |
-| [WP13](wp13-rb04-colours.md) | `rb-esp` | RB-04 engine bars with limits that can be set | C, LVGL | an RB-04 helps | M | **now** |
-| [WP14](wp14-rb04-numbers.md) | `rb-esp` | Colours for oil, RPM, manifold pressure and voltage | C, LVGL | an RB-04 helps | M | **not for builders:** the owner makes it in `rb-esp`. The others do not wait for it |
-| [WP15](wp15-rb01-empty-engine-values.md) | `roastbeef` | An engine value that is missing is sent empty, not 0 | Go | none | S | **now** |
+| Package | Repository | Result | Size | State, 2026-12-31 |
+|---|---|---|---|---|
+| [WP1](wp01-esp-hello.md) | `rb-esp` | RB-02 family says what it is | S | built: [#164](https://github.com/xiaprojects/rb-esp/pull/164) |
+| [WP2](wp02-rs-hello.md) | `rb-remote-sensor` | RB-11 says what it is, and confirms rightly | S | built: the hello in commit `c0b4df6`, with no pull request; the confirmation in [#6](https://github.com/xiaprojects/rb-remote-sensor/pull/6) |
+| [WP3](wp03-esp-parser.md) | `rb-esp` | Reads a command line safely | M | built: [#170](https://github.com/xiaprojects/rb-esp/pull/170) |
+| [WP4](wp04-esp-commands.md) | `rb-esp` | RB-02 family obeys the P1 commands | L | built: [#172](https://github.com/xiaprojects/rb-esp/pull/172) |
+| [WP5](wp05-rb01-hello.md) | `roastbeef` | RB-01 reads the hello and sends its own | M | built: reading in commit `3269a7c1`, with no pull request; the rest in [#352](https://github.com/xiaprojects/roastbeef/pull/352) |
+| [WP6](wp06-rb01-devices-page.md) | `roastbeef` | The settings show the devices | S | built: the table with WP5, the rest in [#369](https://github.com/xiaprojects/roastbeef/pull/369) |
+| [WP7](wp07-rb01-rules.md) | `roastbeef` | Decides whether a command may go | M | built: [#357](https://github.com/xiaprojects/roastbeef/pull/357) |
+| [WP8](wp08-rb01-sending.md) | `roastbeef` | Sends one command to one port, and logs it | L | built: [#370](https://github.com/xiaprojects/roastbeef/pull/370), [#371](https://github.com/xiaprojects/roastbeef/pull/371), [#396](https://github.com/xiaprojects/roastbeef/pull/396) (the content of [#372](https://github.com/xiaprojects/roastbeef/pull/372), which had gone into another branch) |
+| [WP9](wp09-rb01-commands-page.md) | `roastbeef` | The page where the pilot sends commands | L | built: [#428](https://github.com/xiaprojects/roastbeef/pull/428) |
+| [WP10](wp10-fake-device.md) | `roastbeef` | A pretend RB-02 and RB-11, for tests | S | built: [#351](https://github.com/xiaprojects/roastbeef/pull/351) |
+| [WP11](wp11-manuals.md) | `rb-manuals` | Text for pilots and installers | M | **open:** no pull request in `rb-manuals` |
+| [WP12](wp12-bench.md) | none | The bench test, with a report | M | **open:** can start. Needs an RB-01, RB-02, RB-04 and RB-11 |
+| [WP13](wp13-rb04-colours.md) | `rb-esp` | RB-04 engine bars with limits that can be set | M | built: [#171](https://github.com/xiaprojects/rb-esp/pull/171) |
+| [WP14](wp14-rb04-numbers.md) | `rb-esp` | Colours for oil, RPM, manifold pressure and voltage | M | built: [#196](https://github.com/xiaprojects/rb-esp/pull/196); the bars white when the data stops: [#197](https://github.com/xiaprojects/rb-esp/pull/197) |
+| [WP15](wp15-rb01-empty-engine-values.md) | `roastbeef` | An engine value that is missing is sent empty, not 0 | S | built: [#368](https://github.com/xiaprojects/roastbeef/pull/368). A unit needs [rb-ems-go #27](https://github.com/xiaprojects/rb-ems-go/pull/27) installed **before** it |
+
+**Built** means code and automated tests on the main branch of each repository, after its last release: no release has it yet. An RB-11 board with a
+simulated flight was tried with the RB-01 software on a computer ([#396](https://github.com/xiaprojects/roastbeef/pull/396)). **No test with an
+RB-01 unit, an RB-02 or an RB-04 is reported.** RBP-008 becomes `bench` with the report of WP12, not before.
 
 Size: S is a small pull request, M a normal one, L one to discuss with the owner while it grows.
 
@@ -45,10 +49,7 @@ Size: S is a small pull request, M a normal one, L one to discuss with the owner
  rb-manuals        WP11 ───────────────────────────────────────► final text
 ```
 
-**Ten packages can start on the same day:** WP1, 2, 3, 5, 6, 7, 9, 10, 13 and 15. WP3 and WP13 share one function: see [WP3](wp03-esp-parser.md).
-
-**Merge in any order**, except the arrows. Nothing visible happens to a pilot until WP9 is merged. An RB-02 with WP1 and not WP4 says
-"I obey nothing", which is true.
+**What is left:** WP12 can start now. The text of WP11 can be written now too, and is final when somebody has followed it on the bench.
 
 ## Who touches which file
 
@@ -155,4 +156,4 @@ Then show me the whole difference and the text of the pull request, with "Safety
    WP4: they change the same lines.
 3. Make one issue for each package but WP14, so that `start_work.sh` gives each its own folder and branch.
 4. For each pull request with a safety impact: your approval by hand.
-5. When all but WP14 are merged and WP12 is reported: State `bench` in RBP-008 and the roadmap.
+5. When WP11 is merged and WP12 is reported: State `bench` in RBP-008 and the roadmap. Steps 1 to 3 are done.
