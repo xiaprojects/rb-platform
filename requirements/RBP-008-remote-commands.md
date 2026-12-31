@@ -1,16 +1,19 @@
 # RBP-008: Remote commands to RB devices, and a versioned hello
 
-State: ready · Repositories: `rb-esp`, `rb-remote-sensor`, `roastbeef` · Issue: #7 · Owner: xiaprojects
+State: in progress · Repositories: `rb-esp`, `rb-remote-sensor`, `roastbeef` · Issue: #7 · Owner: xiaprojects
+
+2026-12-31: the code of all packages is built. The manual (WP11) and the bench test (WP12) are open.
 
 ## Problem
 An RB-02 without touch cannot reach its settings, so its compass cannot be calibrated. RB-11 already obeys
 `$RBCMD`, but only a PC can send it. RB-01 sends no command, and does not know which device, with which
-software, is on a port: it skips the hello `$RBDSP` that RB-02 sends.
+software, is on a port: it skips the hello `$RBDSP` that RB-02 sends. (Written before the work; the state today is in the
+[table of the packages](../docs/rbp-008/README.md#the-packages).)
 
 The commands, the devices, the handshake and the priorities are in
 [docs/remote-commands.md](../docs/remote-commands.md).
 
-**Builders start here:** [docs/rbp-008/](../docs/rbp-008/README.md), fourteen work packages that can go in parallel.
+**Builders start here:** [docs/rbp-008/](../docs/rbp-008/README.md), fifteen work packages and the state of each.
 
 ## Requirements
 
@@ -133,7 +136,7 @@ The fields, the groups and the handshake: [docs/remote-commands.md](../docs/remo
 `rbcmd-plan.md` stays the detailed design for RB-01, corrected on 2026-12-25 to agree with this page.
 
 ## Plan
-Fourteen work packages, one pull request each, with their order, the frozen interfaces and the prompt for the agent:
+Fifteen work packages, with their order, the frozen interfaces and the prompt for the agent:
 [docs/rbp-008/](../docs/rbp-008/README.md). Each is safe to merge alone, because a missing field or hello has a meaning.
 
 ## Accepted when
@@ -143,7 +146,7 @@ Fourteen work packages, one pull request each, with their order, the frozen inte
 - **flown:** a flight with both devices connected, with no change in the attitude source or its alerts.
 
 ## Not included
-- Priorities P2 and P3 of the RB-02 family: requirements of their own when P1 is built.
+- Priorities P2 and P3 of the RB-02 family: P2 is [RBP-021](RBP-021-remote-commands-p2.md), a draft.
 - A check of speed or flight state: [RBP-009](RBP-009-remote-command-speed-check.md).
 - Commands that RB-01 sends by itself, such as the QNH.
 - Commands over Wi-Fi or Bluetooth to a device. A phone to an RB-02 without touch: [RBP-014](RBP-014-phone-remote-rb02.md).
@@ -174,7 +177,14 @@ Fourteen work packages, one pull request each, with their order, the frozen inte
 1. **`MAGCAL,ACCEPT`:** RB-02 waits for it, RB-11 stores a good result at once. Kept as it is, unless the owner wants one way.
 2. **`EMSBAR`, white below `green`:** today a cold engine shows green. White is what RB-01 shows. It appears only after `EMSBAR` sets it.
 3. **`$RBEMS`, 5 s** without a new value before the field is empty (-37): a proposal.
-4. **A group says more than an RB-11 obeys** (found while building WP2, 2026-12-27). RB-11 announces LINK but does not know `NMEAOUT`, and its
-   engine node announces ENGINE but does not know `EMSBAR`: both are dropped in silence, while RB-01 would offer them. Proposal: RB-01
-   also checks the product (field 1) against the Devices column, so nothing on the wire changes. To decide before WP7 and WP9.
+4. **Closed, 2026-12-31. A group says more than an RB-11 obeys** (found while building WP2). RB-11 announces LINK but does not know `NMEAOUT`, and its
+   engine node announces ENGINE but does not know `EMSBAR`. RB-01 now checks the product too, as proposed: each command of `main/rbcmd_catalogue.json`
+   lists its products, and `offeredTo()` in `main/rbcmd_catalogue.go` wants product, group and version (roastbeef #357). `NMEAOUT` is listed for 2, 7 and 9,
+   `EMSBAR` for 4: an RB-11 gets neither. `TestRbcmdOffer` checks that the engine node is offered `RESET,ALL` and `TCCAL` only. Typed as a free line they can
+   still be sent, after a question that says that the device did not announce them.
 5. **`LIGHT,0`** makes the screen dark, which looks like a failure. Allowed here.
+6. **An RB-02 does not tell RB-01 how a compass calibration ends** (found while writing WP12, 2026-12-31, read in the code). The result is on its Setup screen
+   and, as `MAGCAL,…` text for support, on USB; no `$RBDIA` says "ready" or "failed", so RB-01 shows nothing. The page of RB-01 says "watch the messages,
+   then ACCEPT": there are none. Without touch the pilot can only send `ACCEPT` until it is no longer refused with `no calibration to accept`, and cannot tell a
+   failed calibration from one that is not finished. Proposal: `rb-esp` sends one `$RBDIA`, component `MAG`, when the fit is ready or rejected. Before the bench test,
+   or after it?
