@@ -1,6 +1,6 @@
 # RBP-011: Control another RB-01 display from a browser
 
-State: draft · Repository: `roastbeef` · Issue: to be opened · Owner: xiaprojects
+State: ready · Repository: `roastbeef` · Issues: roastbeef#440, roastbeef#441 · Owner: xiaprojects
 
 ## Problem
 With `roastbeef` #311 a tablet on `#/addons/displays` sees every connected display, turns its knob, changes its page and opens one of 18 pages. It cannot open or
@@ -52,5 +52,6 @@ The words and numbers used here are defined in [interfaces.md](../docs/cockpit-c
 - A password for the Wi-Fi clients.
 - A switch "this display takes no remote control": [idea for later](../docs/cockpit-controls/README.md#later).
 
-## Open questions
-1. "Switchboard" as a page by remote control: it only shows the page, it switches nothing. Kept, unless the owner says no.
+## Decided by the owner, 2026-12-31
+1. "Switchboard" stays a page by remote control: it only shows the page, it switches nothing.
+2. Both packages, CC1 and CC2, may start.

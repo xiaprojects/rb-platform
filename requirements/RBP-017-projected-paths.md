@@ -27,8 +27,9 @@ synthetic view only.
 
 - RBP-017-10: `roastbeef` shall draw on the 2D map the path of the own aircraft, from its position, along the GPS track, as long as the
   distance flown in the projection time at the GPS ground speed.
-- RBP-017-12: `roastbeef` shall draw the path curved, to the side of the turn, when the GPS track turns at 1.0°/s or more, until it turns at
-  less than 0.5°/s, and straight otherwise.
+- RBP-017-12: `roastbeef` shall draw the path curved, to the side of the turn, when the GPS track turns at 2.0°/s or more, until it turns at
+  less than 1.0°/s, and straight otherwise. (Decided by the owner on 2026-12-30, after recorded flights: with 1.0 and 0.5 the line bent about
+  16 times per hour of cruise without a turn.)
 - RBP-017-14: `roastbeef` shall take the turn rate from the GPS track of the fixes of the last 5 s, at least 3, each fix counted once,
   also across north, and shall draw the path straight while there are fewer.
 - RBP-017-16: `roastbeef` shall end a curved path where it has turned 360°, also when the projection time is longer.
@@ -80,7 +81,7 @@ Points at most 5° of turn apart. Both test suites use this table, with a tolera
 **Why the curve ends at 360°.** At the default of 1 minute the standard 3°/s is half a turn. With a longer time, 10 minutes for example,
 it is five turns on the same circle: after the first one nothing new is drawn.
 
-**Why 1.0°/s.** The terrain function of RB-01 projects a turn from the same value. A small error grows with the time: 0.3°/s of GPS noise would bend a
+**Why not 0.** (Written for the first proposal, 1.0°/s. Recorded flights then led to 2.0 and 1.0°/s.) The terrain function of RB-01 projects a turn from 1.0°/s. A small error grows with the time: 0.3°/s of GPS noise would bend a
 straight flight by 18° in 1 minute, and by 180° in 10. To be confirmed on recorded flights (see Verification).
 
 **Why not `GPSTurnRate`.** RB-01 works it out only while no IMU is connected, and it is 0 otherwise (`main/terrain.go`, `turnRate()`).
@@ -127,7 +128,7 @@ The default of 1 minute is therefore the same as Garmin's, and there a curve is 
 | Requirement | Method | How, or why not automated |
 |---|---|---|
 | RBP-017-10 | test | Display test: end point from the table, at 0°, 44° and −33° of latitude |
-| RBP-017-12 | test | Display test: left, right, 0.4 / 0.7 / 1.0°/s rising and falling |
+| RBP-017-12 | test | Display test: left, right, 0.9 / 1.5 / 2.0°/s rising and falling |
 | RBP-017-14 | test | Display test: 359° to 001°, the same fix sent ten times, 2 fixes, an IMU connected with `GPSTurnRate` 0 |
 | RBP-017-16 | test | Display test: 3°/s for 10 min ends after one turn |
 | RBP-017-18 | test | Display test: fix lost, last fix 3 s old, 29 / 32 / 35 kt both ways |
@@ -203,7 +204,7 @@ Limits of the RB-02 map, found by reading the code, not measured:
 2. The own path is curved in a turn, from the GPS.
 3. The own path on the RB-01 2D map comes first.
 4. The curve goes on for up to one full turn, not 90°.
-5. The limits are 1.0 and 0.5°/s of turn, and 30 and 35 kt.
+5. The limits are 2.0 and 1.0°/s of turn (changed on 2026-12-30), and 30 and 35 kt.
 6. The traffic uses the same setting as the own path.
 
 ## Open questions

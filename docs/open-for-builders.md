@@ -43,26 +43,33 @@ The owner has said yes to the start. The pull request is still reviewed and appr
 
 Look at the last comment of the issue: it can have a date.
 
-## 3. Small and well described: ask for a yes, then start
+## 3. Small and well described, approved to start
 
-Written with requirements and tests. The owner's agreement on the issue is the only thing missing.
+The owner agreed to all of these on 31 December 2026. Each issue says what you need, what you can do alone, what stays with the maintainer, and when it
+is done. **Write on the issue that you take it. If nobody else has, start**: you need no other answer.
+
+"Alone" means: from the first line to a pull request that can be reviewed, without waiting for the maintainer.
 
 **Good for a first pull request:**
 
-| What | Repository | Size | Safety | Issue |
-|---|---|---|---|---|
-| RBP-020 step 6: the OTA package on every push. Five repositories, one pull request each, all alike | rb-vor, rb-ems-go, rb-sdr-radio, rb-addons-template, rb-radar-altimeter | S each | low | [rb-vor #15](https://github.com/xiaprojects/rb-vor/issues/15), [rb-ems-go #28](https://github.com/xiaprojects/rb-ems-go/issues/28), [rb-sdr-radio #5](https://github.com/xiaprojects/rb-sdr-radio/issues/5), [rb-addons-template #1](https://github.com/xiaprojects/rb-addons-template/issues/1), [rb-radar-altimeter #3](https://github.com/xiaprojects/rb-radar-altimeter/issues/3) |
-| A Heltec Wireless Tracker with SoftRF is recognised on USB. You need the tracker | roastbeef | S | low | [#420](https://github.com/xiaprojects/roastbeef/issues/420) |
+| What | Repository | Size | Safety | Alone? | Issue |
+|---|---|---|---|---|---|
+| A word for nine more pages (RBP-011, CC2) | roastbeef | S | yes, small | yes | [#441](https://github.com/xiaprojects/roastbeef/issues/441) |
+| RBP-020 step 6: the OTA package on every push. **The template first** | rb-addons-template | S | low | yes | [#1](https://github.com/xiaprojects/rb-addons-template/issues/1) |
+| The same, copied from the template | rb-radar-altimeter | S | low | yes | [#3](https://github.com/xiaprojects/rb-radar-altimeter/issues/3) |
+| The same, three more, all alike | rb-vor, rb-sdr-radio, rb-ems-go | S each | low | yes | [#15](https://github.com/xiaprojects/rb-vor/issues/15), [#5](https://github.com/xiaprojects/rb-sdr-radio/issues/5), [#28](https://github.com/xiaprojects/rb-ems-go/issues/28) |
+| A Heltec Wireless Tracker with SoftRF is recognised on USB | roastbeef | S | low | yes, with the tracker and a spare RB-01 or RB-03 | [#420](https://github.com/xiaprojects/roastbeef/issues/420) |
 
 **For somebody with some experience:**
 
-| What | Repository | Size | Safety | Issue |
-|---|---|---|---|---|
-| RBP-017 step 2: the own projected path on the 2D radar. The calculation exists | roastbeef | S | yes | [#391](https://github.com/xiaprojects/roastbeef/issues/391) |
-| RBP-017 steps 4 and 5: own path, then the traffic and its paths, on the GPS map | rb-esp | M + M | yes | [#182](https://github.com/xiaprojects/rb-esp/issues/182), [#183](https://github.com/xiaprojects/rb-esp/issues/183) |
-| RBP-019 step 2: measure false alarms of the collision check on recorded flights. After step 1; you use your own flight logs, which stay with you | roastbeef | M | none, a tool | [#411](https://github.com/xiaprojects/roastbeef/issues/411) |
-| RBP-011: open the panels and pages of another display from a tablet, packages [CC1](cockpit-controls/cc01-panels.md) and [CC2](cockpit-controls/cc02-pages.md) | roastbeef | S + S | yes, small | to be opened |
-| A test of the Kalman filter that fails: wrong formula, or wrong test? For somebody who likes mathematics | goflying | M | yes | [#7](https://github.com/xiaprojects/goflying/issues/7) |
+| What | Repository | Size | Safety | Alone? | Issue |
+|---|---|---|---|---|---|
+| Open and close the panels of another display (RBP-011, CC1) | roastbeef | S | yes, small | yes | [#440](https://github.com/xiaprojects/roastbeef/issues/440) |
+| RBP-017 step 2: the own projected path on the 2D radar. The calculation exists | roastbeef | S | yes | yes | [#391](https://github.com/xiaprojects/roastbeef/issues/391) |
+| RBP-019 step 2: a tool that measures false alarms of the collision check | roastbeef | M | none, a tool | yes. The maintainer runs it on real flights | [#411](https://github.com/xiaprojects/roastbeef/issues/411) |
+| RBP-017 step 4: the own path on the GPS map of the RB-02. Best after [#193](https://github.com/xiaprojects/rb-esp/issues/193), same file | rb-esp | M | yes | yes, with the simulator | [#182](https://github.com/xiaprojects/rb-esp/issues/182) |
+| RBP-017 step 5: the traffic on the GPS map | rb-esp | M | yes | **part A only**, after #182. The maintainer does part B in the closed module | [#183](https://github.com/xiaprojects/rb-esp/issues/183) |
+| Correct a test of the Kalman filter. The cause is found: the test is wrong, the filter does not change | goflying | S | none, a test | yes | [#7](https://github.com/xiaprojects/goflying/issues/7) |
 
 ## 4. Bigger, waits for a decision of the owner
 

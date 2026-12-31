@@ -121,7 +121,7 @@ D does not wait for A, B or C, but it waits for WP3 and WP4 of RBP-008. If the m
 | `roastbeef/main/controls.go` | CC3, CC8 | CC3 first |
 | `roastbeef/main/rbdsp.go`, `remotesensor.go` | CC3, RBP-008 WP5 and WP8 | one field, one `else if` |
 | `roastbeef/web/RB-01/addons/settings.html`, `js/settings.js` | CC4, RBP-008 WP6 and WP9 | a section of its own |
-| `roastbeef/web/RB-01/addons/displays.*` | CC1 | after the owner has published the open work there |
+| `roastbeef/web/RB-01/addons/displays.*` | CC1 | no open work there any more, 2026-12-31 |
 | `rb-esp/main/RB/RB_Usb.c`, `RB02_GUIHelpers.c`, `RB02_Defines.h` | CC10, RBP-008 WP1 and WP4 | behind `RB_ENABLE_CONTROLLER` |
 | the command queue of `rb-esp` | CC17, RBP-008 WP4 | WP4 first; an entry gets an origin |
 | `rb-remote-sensor/components/rs_core/src/rs_sentence.c` | CC5, RBP-008 WP2 | field 19 only |
