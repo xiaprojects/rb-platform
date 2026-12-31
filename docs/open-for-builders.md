@@ -65,6 +65,8 @@ is done. **Write on the issue that you take it. If nobody else has, start**: you
 | What | Repository | Size | Safety | Alone? | Issue |
 |---|---|---|---|---|---|
 | **RBP-002: cockpit audio follows the upload switch of its flight.** Today it is sent also for a flight that is switched off | rb-cloud-upload | M | none | yes | [#6](https://github.com/xiaprojects/rb-platform/issues/6) |
+| RBP-014: does Bluetooth fit in an RB-02 without touch? A measurement, which decides if the function is built | rb-esp | M | yes | yes, with a 2.8 inch RB-02 board | [#200](https://github.com/xiaprojects/rb-esp/issues/200) |
+| RBP-014: the Android and the iOS app control an RB-02, with `$RBCMD` over Bluetooth. Lines, state and screen first, with a pretend link | rb-avionics-remote-android, rb-avionics-remote-ios | L + L | yes | yes, no RB-02 needed. iOS needs a Mac | [Android #5](https://github.com/xiaprojects/rb-avionics-remote-android/issues/5), [iOS #1](https://github.com/xiaprojects/rb-avionics-remote-ios/issues/1) |
 | Open and close the panels of another display (RBP-011, CC1) | roastbeef | S | yes, small | yes | [#440](https://github.com/xiaprojects/roastbeef/issues/440) |
 | RBP-017 step 2: the own projected path on the 2D radar. The calculation exists | roastbeef | S | yes | yes | [#391](https://github.com/xiaprojects/roastbeef/issues/391) |
 | RBP-019 step 2: a tool that measures false alarms of the collision check | roastbeef | M | none, a tool | yes. The maintainer runs it on real flights | [#411](https://github.com/xiaprojects/roastbeef/issues/411) |
@@ -79,7 +81,6 @@ Do not build these yet. If you want one, say so on the issue or open one: intere
 | What | Waits for |
 |---|---|
 | RBP-012, RBP-013, RBP-016: real knobs and keys, and RB-12, a small control display | the test of the first knob (RBP-015) and the owner's yes. [Packages](cockpit-controls/README.md) |
-| RBP-014: control an RB-02 without touch from a phone. **CC18 (Android) and CC19 (iOS) need no hardware at the start** | the owner's yes. [Packages](cockpit-controls/README.md) |
 | 10 GPS positions per second for RB-02 and RB-11 | the owner's yes and a unit with one more wire: [rb-esp #176](https://github.com/xiaprojects/rb-esp/issues/176), [rb-remote-sensor #8](https://github.com/xiaprojects/rb-remote-sensor/issues/8) |
 | A level circle in the compass calibration | a comparison on the bench: [#5](https://github.com/xiaprojects/rb-platform/issues/5) |
 | RBP-018 signed software, RBP-021 more remote commands | the bench tests of what is built |

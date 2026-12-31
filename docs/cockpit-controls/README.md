@@ -90,7 +90,7 @@ Each needs its own requirement first.
 | [CC13](cc13-manuals.md) | P1 | `rb-manuals` | the manuals | M | Draft now, final after CC4, CC10, CC18 and CC19 |
 | [CC14](cc14-bench.md) | P1 | none | the bench test | M | CC1 to CC10 for A to C, CC16 to CC19 for D. Each way can be tested alone |
 | [CC15](cc15-shared-qnh.md) | P2 | `roastbeef`, then `rb-esp` | one QNH for all displays, and a knob for it | L | CC3, CC7, CC8, and **a decision of the owner** |
-| [CC16](cc16-esp-ble.md) | P1 | `rb-esp` | RB-02 without touch: the Bluetooth link | L | Part 1: nothing. Part 2: RBP-008 [WP3](../rbp-008/wp03-esp-parser.md) and [WP4](../rbp-008/wp04-esp-commands.md) |
+| [CC16](cc16-esp-ble.md) | P1 | `rb-esp` | RB-02 without touch: the Bluetooth link | L | Part 1: nothing. Part 2: the result of part 1 |
 | [CC17](cc17-esp-ble-state.md) | P1 | `rb-esp` | RB-02 tells the phone its state | M | RBP-008 [WP4](../rbp-008/wp04-esp-commands.md) |
 | [CC18](cc18-android.md) | P1 | `rb-avionics-remote-android` | the Android app controls an RB-02 | L | Nothing, with a pretend link. CC16 and CC17 for the end |
 | [CC19](cc19-ios.md) | P1 | `rb-avionics-remote-ios` | the iOS app controls an RB-02 | L | Nothing, with a pretend link. CC16 and CC17 for the end |

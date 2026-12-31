@@ -29,7 +29,7 @@ Updated 2026-12-31. The order is a proposal until the maintainer confirms it. St
 | [RBP-011](requirements/RBP-011-remote-displays.md) | Open pages and panels of another display from a tablet | roastbeef | ready | **yes**: two small packages, [roastbeef #440](https://github.com/xiaprojects/roastbeef/issues/440) and [#441](https://github.com/xiaprojects/roastbeef/issues/441). Safety impact |
 | [RBP-012](requirements/RBP-012-control-node.md) | Real knobs and keys for RB-01, over USB | rb-remote-sensor, roastbeef | planned | when confirmed: [packages](docs/cockpit-controls/README.md). Safety impact |
 | [RBP-013](requirements/RBP-013-rb12.md) | RB-12: a small display that controls RB-01 and shows its state | rb-esp, roastbeef | planned | when confirmed: [packages](docs/cockpit-controls/README.md). Safety impact |
-| [RBP-014](requirements/RBP-014-phone-remote-rb02.md) | Control an RB-02 without touch from an Android or iOS phone, over Bluetooth | rb-esp, rb-avionics-remote-android, rb-avionics-remote-ios | planned | when confirmed: [packages CC16 to CC19](docs/cockpit-controls/README.md). Needs RBP-008 WP3 and WP4. Safety impact |
+| [RBP-014](requirements/RBP-014-phone-remote-rb02.md) | Control an RB-02 without touch from an Android or iOS phone, over Bluetooth | rb-esp, rb-avionics-remote-android, rb-avionics-remote-ios | ready | **yes**: first the measurement, [rb-esp #200](https://github.com/xiaprojects/rb-esp/issues/200). The apps with a pretend link: [Android #5](https://github.com/xiaprojects/rb-avionics-remote-android/issues/5), [iOS #1](https://github.com/xiaprojects/rb-avionics-remote-ios/issues/1). Safety impact |
 
 ## Safety points, built
 
