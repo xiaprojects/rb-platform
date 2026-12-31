@@ -1,7 +1,7 @@
 # RBP-020: Update packages made on every push
 
 State: draft
-Repository: `roastbeef`, then the addons · Issue: none yet · Owner: xiaprojects
+Repository: `roastbeef`, then the addons · Issue: #26 · Owner: xiaprojects
 
 ## Problem
 The OTA package of RB-01 is made by hand, on a unit. GitHub makes only the DEB, and only for `master` and pull requests. Whoever installs that DEB on a
@@ -104,14 +104,14 @@ So a perfect `.sh` still needs step 2. A unit in the field has the old start scr
 
 ## Plan
 
-| Step | Repository | Content | Requirements | Size | Needs |
-|---|---|---|---|---|---|
-| 1 | `roastbeef` | The update script on every push | -10 to -34 | M | nothing |
-| 2 | `roastbeef` | The start script finds the place of the overlay of the RB image, and writes the result | -36, -38 | M | a bench unit |
-| 3 | `roastbeef` | The OTA `.tgz` on every push, from the DEB | -10, -16, -18 | S | 1 |
-| 4 | bench | Upload, twice, on a unit with its own settings; then one with a cut file | | S | 1, 2 |
-| 5 | `roastbeef`, `rb-manuals` | The `.sh` and `SHA256SUMS` on the release page; the manual | | S | 4 |
-| 6 | the addons, one pull request each | OTA package on every push | -40, -42 | S each | nothing |
+| Step | Repository | Content | Requirements | Size | Needs | Issue |
+|---|---|---|---|---|---|---|
+| 1 | `roastbeef` | The update script on every push | -10 to -34 | M | nothing | [#423](https://github.com/xiaprojects/roastbeef/issues/423) |
+| 2 | `roastbeef` | The start script finds the place of the overlay of the RB image, and writes the result | -36, -38 | M | a bench unit | [#424](https://github.com/xiaprojects/roastbeef/issues/424) |
+| 3 | `roastbeef` | The OTA `.tgz` on every push, from the DEB | -10, -16, -18 | S | 1 | [#425](https://github.com/xiaprojects/roastbeef/issues/425) |
+| 4 | bench | Upload, twice, on a unit with its own settings; then one with a cut file | | S | 1, 2 | #26 |
+| 5 | `roastbeef`, `rb-manuals` | The `.sh` and `SHA256SUMS` on the release page; the manual | | S | 4 | #26 |
+| 6 | the addons, one pull request each | OTA package on every push | -40, -42 | S each | nothing | below |
 
 **Step 1 in detail**
 1. `Makefile`, target `optinstall`: `cp -f ota/avionics.version $(STRATUX_HOME)/`. Today the DEB has no version file.
@@ -145,14 +145,14 @@ Mount it writable, copy, mount it read-only. Three lines use the path, in stage 
 
 **Step 6, today**
 
-| Repository | Missing |
-|---|---|
-| `rb-ems-go` | the OTA package in GitHub: the present artifact has another layout |
-| `rb-vor`, `rb-sdr-radio` | the OTA package in GitHub; the script reads the files of a unit |
-| `rb-cloud-upload` | the same, and any workflow |
-| `rb-addons-template`, `rb-radar-altimeter` | every branch; the number, now `0.1.0`, which RB-01 cannot read |
-| `rbvoice` | nothing |
-| `rb-taskmanager`, `rb-llm` | a design first: not part of this plan |
+| Repository | Missing | Issue |
+|---|---|---|
+| `rb-ems-go` | the OTA package in GitHub: the present artifact has another layout | [#28](https://github.com/xiaprojects/rb-ems-go/issues/28) |
+| `rb-vor`, `rb-sdr-radio` | the OTA package in GitHub; the script reads the files of a unit | rb-vor [#15](https://github.com/xiaprojects/rb-vor/issues/15), rb-sdr-radio [#5](https://github.com/xiaprojects/rb-sdr-radio/issues/5) |
+| `rb-cloud-upload` | the same, and any workflow | [#7](https://github.com/xiaprojects/rb-cloud-upload/issues/7) |
+| `rb-addons-template`, `rb-radar-altimeter` | every branch; the number, now `0.1.0`, which RB-01 cannot read | rb-addons-template [#1](https://github.com/xiaprojects/rb-addons-template/issues/1), rb-radar-altimeter [#3](https://github.com/xiaprojects/rb-radar-altimeter/issues/3) |
+| `rbvoice` | nothing | none |
+| `rb-taskmanager`, `rb-llm` | a design first: not part of this plan | none |
 
 ## Impact
 
@@ -203,6 +203,9 @@ Done on a computer, 2026-12-31: `test_update.sh`, 15 checks, all passed with the
 - Signatures: RBP-018. Publishing to the update service: always by the maintainer.
 - A DEB that keeps the settings: wanted by packaging.md, an issue of its own.
 
+## Decided by the owner, 2026-12-31
+1. An update replaces `alertsMapping.json` and `databases/`, and no other settings file.
+2. The `alertsMapping.json` of the pilot is kept as `alertsMapping.json.old`, and the new one is used: new alerts need the new file.
+
 ## Open questions
-1. Which JSON files shall an update replace? *Draft: only `alertsMapping.json` and `databases/`.*
-2. A pilot who changed `alertsMapping.json` finds the changes in `alertsMapping.json.old`, and not in use. Is that right? *Draft: yes, new alerts need the new file.*
+None.
