@@ -20,7 +20,7 @@ On `#/addons/displays` the pilot opens or closes the left panel, the right panel
 - Bars exist only if `barsAllowed` (height over 480). The heartbeat of a smaller display never lists them, so offer no bar button there: it has the height.
 - The message works outside an AngularJS digest: use `$scope.$evalAsync()`.
 - The buttons are stops of the knob (`data-keypad`), like the others.
-- **The owner has uncommitted work in `addons/displays.*`.** It must be published first.
+- `addons/displays.*` has no open work of the owner any more (2026-12-31).
 
 ## Tests that must exist
 - [ ] each panel opens and closes on the selected display, and not on a second one of the same name

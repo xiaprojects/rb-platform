@@ -1,6 +1,6 @@
 # RBP-014: Control an RB-02 without touch from a phone, over Bluetooth
 
-State: draft · Repositories: `rb-esp`, `rb-avionics-remote-android`, `rb-avionics-remote-ios` · Issue: to be opened · Owner: xiaprojects
+State: ready · Repositories: `rb-esp`, `rb-avionics-remote-android`, `rb-avionics-remote-ios` · Issues: rb-esp#200, rb-avionics-remote-android#5, rb-avionics-remote-ios#1 · Owner: xiaprojects
 
 ## Problem
 An RB-02 without touch has no input at all: no page change, no QNH, no settings, no compass calibration. RBP-008 helps where an RB-01 is on the
@@ -77,9 +77,12 @@ rate of the instrument unchanged. **Flown:** a flight with a phone connected, wi
 - RB-02 with touch, RB-04, RB-05, RB-07, RB-09: later, one image at a time. RB-05 and RB-07 already use the radio in the other role.
 - Flight data on the phone, and firmware update over Bluetooth.
 - RB-01 over Bluetooth: the apps control its displays over Wi-Fi, [way A](../docs/cockpit-controls/README.md).
+- A watch: [plan of its own](../docs/cockpit-controls/watches.md), bundled with the two apps, after them.
 - A web page instead of an app: the browser of the iPhone has no Bluetooth for web pages.
 
-## Open questions
-1. **Pairing after a restart in flight:** the 120 s begin again. Accepted, because of the digits?
-2. **A separate image** with Bluetooth, as proposed, or Bluetooth in every image without touch? Such a unit has no button to switch the radio on or off.
-3. **Setup commands while flying:** allowed with a question, as RB-01 does today, or refused by the app above 5 kt? The device without GPS cannot know.
+## Decided by the owner, 2026-12-31
+1. After a restart in flight the 120 s of pairing begin again: accepted, because of the digits.
+2. Bluetooth comes in a separate image.
+3. The app can always operate, also in flight. A limit by speed is technical debt, for later: [#31](https://github.com/xiaprojects/rb-platform/issues/31).
+4. The protocol over Bluetooth is `$RBCMD`, the same lines as over USB, read by the same parser (-18). Nothing is invented for the phone.
+5. May start: the measurement ([rb-esp #200](https://github.com/xiaprojects/rb-esp/issues/200)), which can stop the plan, and the two apps with a pretend link ([Android #5](https://github.com/xiaprojects/rb-avionics-remote-android/issues/5), [iOS #1](https://github.com/xiaprojects/rb-avionics-remote-ios/issues/1)).

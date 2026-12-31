@@ -90,7 +90,7 @@ Each needs its own requirement first.
 | [CC13](cc13-manuals.md) | P1 | `rb-manuals` | the manuals | M | Draft now, final after CC4, CC10, CC18 and CC19 |
 | [CC14](cc14-bench.md) | P1 | none | the bench test | M | CC1 to CC10 for A to C, CC16 to CC19 for D. Each way can be tested alone |
 | [CC15](cc15-shared-qnh.md) | P2 | `roastbeef`, then `rb-esp` | one QNH for all displays, and a knob for it | L | CC3, CC7, CC8, and **a decision of the owner** |
-| [CC16](cc16-esp-ble.md) | P1 | `rb-esp` | RB-02 without touch: the Bluetooth link | L | Part 1: nothing. Part 2: RBP-008 [WP3](../rbp-008/wp03-esp-parser.md) and [WP4](../rbp-008/wp04-esp-commands.md) |
+| [CC16](cc16-esp-ble.md) | P1 | `rb-esp` | RB-02 without touch: the Bluetooth link | L | Part 1: nothing. Part 2: the result of part 1 |
 | [CC17](cc17-esp-ble-state.md) | P1 | `rb-esp` | RB-02 tells the phone its state | M | RBP-008 [WP4](../rbp-008/wp04-esp-commands.md) |
 | [CC18](cc18-android.md) | P1 | `rb-avionics-remote-android` | the Android app controls an RB-02 | L | Nothing, with a pretend link. CC16 and CC17 for the end |
 | [CC19](cc19-ios.md) | P1 | `rb-avionics-remote-ios` | the iOS app controls an RB-02 | L | Nothing, with a pretend link. CC16 and CC17 for the end |
@@ -121,7 +121,7 @@ D does not wait for A, B or C, but it waits for WP3 and WP4 of RBP-008. If the m
 | `roastbeef/main/controls.go` | CC3, CC8 | CC3 first |
 | `roastbeef/main/rbdsp.go`, `remotesensor.go` | CC3, RBP-008 WP5 and WP8 | one field, one `else if` |
 | `roastbeef/web/RB-01/addons/settings.html`, `js/settings.js` | CC4, RBP-008 WP6 and WP9 | a section of its own |
-| `roastbeef/web/RB-01/addons/displays.*` | CC1 | after the owner has published the open work there |
+| `roastbeef/web/RB-01/addons/displays.*` | CC1 | no open work there any more, 2026-12-31 |
 | `rb-esp/main/RB/RB_Usb.c`, `RB02_GUIHelpers.c`, `RB02_Defines.h` | CC10, RBP-008 WP1 and WP4 | behind `RB_ENABLE_CONTROLLER` |
 | the command queue of `rb-esp` | CC17, RBP-008 WP4 | WP4 first; an entry gets an origin |
 | `rb-remote-sensor/components/rs_core/src/rs_sentence.c` | CC5, RBP-008 WP2 | field 19 only |
