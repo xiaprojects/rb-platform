@@ -172,6 +172,7 @@ column is the intention.
 | PITOT | `IASZERO` | none | A. Pitot zero. The device refuses it above 150 Pa | 02 11S | P2 | **yes** |
 | PITOT | `IASFILT` | 0 to 25 | Airspeed filter | 02 11S | P2 | **yes** |
 | GPSPORT | `GPSBAUD` | 0, 4800, 9600, 19200, 38400, 115200 | GPS port speed, 0 is off. Accepted on USB only | 02 11S | P2 | **yes** |
+| GPSPORT | `GPSRATE` | 1, 5, 10 | Asks the GPS receiver for so many positions a second, u-blox only. 1 is off. Accepted on USB only | 02 11S | P2 | **yes** |
 | LINK | `NMEAOUT` | 0, 1 | `$RBATT` and `$RBAIR` on USB | 02 09 | P1 | **yes** |
 | LINK | `ATTRATE` | 2 to 100 | `$RBATT` rate, Hz. Back to 10 at power-on | 11S | built | **yes** |
 | BLUETOOTH | `BT`, `BTGPS` | 0, 1 | Bluetooth; GPS over Bluetooth | 05, 07 with Bluetooth | P2 | **yes** |

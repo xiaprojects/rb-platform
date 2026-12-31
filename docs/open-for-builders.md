@@ -74,7 +74,8 @@ is done. **Write on the issue that you take it. If nobody else has, start**: you
 | RBP-017 step 4: the own path on the GPS map of the RB-02. Best after [#193](https://github.com/xiaprojects/rb-esp/issues/193), same file | rb-esp | M | yes | yes, with the simulator | [#182](https://github.com/xiaprojects/rb-esp/issues/182) |
 | RBP-017 step 5: the traffic on the GPS map | rb-esp | M | yes | **part A only**, after #182. The maintainer does part B in the closed module | [#183](https://github.com/xiaprojects/rb-esp/issues/183) |
 | Correct a test of the Kalman filter. The cause is found: the test is wrong, the filter does not change | goflying | S | none, a test | yes | [#7](https://github.com/xiaprojects/goflying/issues/7) |
-| 10 GPS positions per second for RB-02: the switch, `$RBCMD,GPSRATE` and the commands to the receiver, those of RB-01 | rb-esp | M | yes | yes, with a u-blox, an RB-02 board and one more wire | [#176](https://github.com/xiaprojects/rb-esp/issues/176) |
+| 10 GPS positions per second for RB-02: the switch, `$RBCMD,GPSRATE` and the commands to the receiver. Measuring the real rate is built | rb-esp | M | yes | yes. The code needs no hardware; its bench test a u-blox, an RB-02 board and one more wire | [#176](https://github.com/xiaprojects/rb-esp/issues/176) |
+| The same for RB-11. **Its first part is a test** of the gyro calibration at that rate | rb-remote-sensor | M | yes | yes, to a pull request, no hardware. It does not fly before the owner has seen the test | [#8](https://github.com/xiaprojects/rb-remote-sensor/issues/8) |
 
 ## 4. Bigger, waits for a decision of the owner
 
@@ -84,7 +85,6 @@ Do not build these yet. If you want one, say so on the issue or open one: intere
 |---|---|
 | RBP-012, RBP-013, RBP-016: real knobs and keys, and RB-12, a small control display | the test of the first knob (RBP-015) and the owner's yes. [Packages](cockpit-controls/README.md) |
 | Apple Watch and Android watch, bundled with the phone apps of RBP-014. The plan is approved | the first version of the phone app. [Plan](cockpit-controls/watches.md) |
-| 10 GPS positions per second for RB-11 | a test of the gyro calibration at that rate: [rb-remote-sensor #8](https://github.com/xiaprojects/rb-remote-sensor/issues/8). RB-02 is in section 3 |
 | The firmware refuses a compass calibration that the readings do not support | a comparison on the bench: [#5](https://github.com/xiaprojects/rb-platform/issues/5). The text is in section 3 |
 | RBP-018 signed software, RBP-021 more remote commands | the bench tests of what is built |
 | Fuel computer, engine-out detection | a requirement. Nobody has written one: a good way to start without code is to write it |
